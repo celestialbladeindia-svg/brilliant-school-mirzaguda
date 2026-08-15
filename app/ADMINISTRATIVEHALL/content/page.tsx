@@ -7,7 +7,6 @@ const items = [
   ["Homepage", "Hero text, featured imagery, sections and navigation."],
   ["School Information", "Name, address, contact details, timings and location."],
   ["Social Media", "Public Instagram, Facebook, YouTube and other links."],
-  ["Announcements", "Publish important notices with optional expiry dates."],
   ["Events", "Upcoming events, dates, locations and featured imagery."],
   ["Houses", "House names, descriptions and public leadership information."],
   ["Honors & Leadership", "Recipients, portraits, honors and captaincies."],
