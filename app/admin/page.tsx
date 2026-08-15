@@ -1,6 +1,6 @@
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { createPendingSession, createSession, isSuperuser, PENDING_COOKIE, SESSION_COOKIE, verifyExtendedAccess, verifyPending, verifySession } from "../../lib/auth";
+import { createPendingSession, createSession, isAuthConfigured, isSuperuser, PENDING_COOKIE, SESSION_COOKIE, verifyExtendedAccess, verifyPending, verifySession } from "../../lib/auth";
 
 async function primaryLogin(formData: FormData) {
   "use server";
@@ -37,6 +37,21 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
   const pending = verifyPending((await cookies()).get(PENDING_COOKIE)?.value);
 
   if (!session) {
+    if (!isAuthConfigured()) {
+      return (
+        <main className="admin-shell"><div className="admin-wrap" style={{ maxWidth: 620 }}>
+          <a href="/" style={{ color: "#0d4f91", fontWeight: 800, fontSize: 13 }}>← Public website</a>
+          <div className="admin-card" style={{ marginTop: 35 }}>
+            <p className="section-kicker">BRILLIANT SCHOOL · ADMIN</p>
+            <h1 style={{ font: "800 38px/1.05 Manrope", margin: "12px 0" }}>Admin setup required.</h1>
+            <p className="admin-muted">The public website is online, but the private superuser environment has not been configured in Vercel yet.</p>
+            <div className="admin-error" style={{ marginTop: 20 }}>Authentication is intentionally locked until all server-side secrets are present.</div>
+            <p className="admin-muted" style={{ marginTop: 15, fontSize: 12 }}>Required: AUTH_SECRET, SUPERUSER_EMAIL, SUPERUSER_PASSWORD_HASH and EXTENDED_P1_HASH through EXTENDED_P5_HASH.</p>
+          </div>
+        </div></main>
+      );
+    }
+
     if (params.step === "extended" && pending) {
       return (
         <main className="admin-shell"><div className="admin-wrap" style={{ maxWidth: 620 }}>
@@ -46,12 +61,10 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             <h1 style={{ font: "800 38px/1.05 Manrope", margin: "12px 0" }}>Second gate.</h1>
             <p className="admin-muted">Primary credentials accepted. Complete all five private access phrases to create the superuser session.</p>
             {params.error === "extended" && <p className="admin-error">One or more access phrases were incorrect.</p>}
-            {params.error === "expired" && <p className="admin-error">The security step expired. Start again.</p>}
             <form className="admin-form" action={extendedLogin} style={{ marginTop: 22 }}>
               {[1,2,3,4,5].map((n) => <label key={n}>P{n} access phrase<input name={`p${n}`} type="password" required autoComplete="off" placeholder={`Extended login P${n}`} /></label>)}
               <button type="submit">Complete secure sign-in →</button>
             </form>
-            <p className="admin-muted" style={{ marginTop: 15, fontSize: 12 }}>All five values are verified server-side and are never stored in the browser.</p>
           </div>
         </div></main>
       );
@@ -70,7 +83,6 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
             <label>Password<input name="password" type="password" required autoComplete="current-password" placeholder="Superuser password" /></label>
             <button type="submit">Continue →</button>
           </form>
-          <p className="admin-muted" style={{ marginTop: 15, fontSize: 12 }}>The extended security phrases are required after the primary login.</p>
         </div>
       </div></main>
     );
