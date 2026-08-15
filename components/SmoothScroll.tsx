@@ -22,7 +22,14 @@ export default function SmoothScroll() {
       window.scrollTo({ top, behavior: "smooth" });
     };
 
+    const useUploadedLogo = () => {
+      document.querySelectorAll<HTMLImageElement>('img[src="/logo.svg"]').forEach((img) => {
+        img.src = "/photo.jpg";
+      });
+    };
+
     document.addEventListener("click", handleClick);
+    useUploadedLogo();
     return () => document.removeEventListener("click", handleClick);
   }, []);
 
