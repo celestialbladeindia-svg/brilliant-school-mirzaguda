@@ -28,9 +28,29 @@ export default function SmoothScroll() {
       });
     };
 
+    const useUploadedGalleryImages = () => {
+      const style = document.createElement("style");
+      style.id = "uploaded-gallery-images";
+      style.textContent = `
+        .gallery-card { background-size: cover !important; background-position: center !important; }
+        .gallery-one { background-image: url('/Campus.jpg') !important; }
+        .gallery-two { background-image: url('/BlueDayCelebration.jpg') !important; }
+        .gallery-three { background-image: url('/ActivitiesKarate.jpg') !important; }
+        .gallery-four { background-image: url('/Sports.jpg') !important; }
+        .gallery-one:before, .gallery-two:before, .gallery-three:before, .gallery-four:before {
+          background: linear-gradient(transparent 25%, rgba(5,20,38,.78)) !important;
+        }
+      `;
+      document.head.appendChild(style);
+    };
+
     document.addEventListener("click", handleClick);
     useUploadedLogo();
-    return () => document.removeEventListener("click", handleClick);
+    useUploadedGalleryImages();
+    return () => {
+      document.removeEventListener("click", handleClick);
+      document.getElementById("uploaded-gallery-images")?.remove();
+    };
   }, []);
 
   return null;
