@@ -36,3 +36,5 @@ body{overflow-x:hidden}
 
 @media(max-width:900px){.gallery-card:hover{transform:translateY(-6px) scale(1.012)}.facility-card:hover{transform:translateY(-8px) scale(1.015)}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}.gallery-card:hover,.facility-card:hover,.activity-row:hover{transform:none}}
+
+/* Deployment trigger: preserve the approved visual state. */
