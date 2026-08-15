@@ -1,10 +1,3 @@
 {
-  "status": "setup",
-  "eligibility": "6th grade and higher",
-  "oneVotePerVoter": true,
-  "anonymousChoices": true,
-  "openedAt": null,
-  "closedAt": null,
-  "finalizedWinner": "",
-  "votes": {}
+  "content": "{\n  \"status\": \"setup\",\n  \"eligibility\": \"6th grade and higher\",\n  \"oneVotePerVoter\": true,\n  \"anonymousChoices\": true,\n  \"openedAt\": null,\n  \"closedAt\": null,\n  \"finalizedWinner\": \"\",\n  \"votes\": {},\n  \"voters\": []\n}\n"
 }
