@@ -21,12 +21,13 @@ async function logout() {
 
 const nav = ["Overview", "Content", "Admissions", "Media", "Settings"];
 const contentItems = [
-  ["Events", "Create, edit and publish school events"],
-  ["Gallery", "Organise campus, sports and celebration photos"],
-  ["Achievements", "Publish student achievements and highlights"],
-  ["Activities", "Manage sports, clubs and co-curricular activities"],
-  ["Facilities", "Update the learning environment and facilities"],
-  ["Announcements", "Manage notices shown across the public site"],
+  ["Honors", "Manage Highest Honor, student awards, Houses and captain holders", "/admin/honors"],
+  ["Events", "Create, edit and publish school events", "#events"],
+  ["Gallery", "Organise campus, sports and celebration photos", "#media"],
+  ["Achievements", "Publish student achievements and highlights", "#achievements"],
+  ["Activities", "Manage sports, Houses and co-curricular activities", "#activities"],
+  ["Facilities", "Update the learning environment and facilities", "#facilities"],
+  ["Announcements", "Manage notices shown across the public site", "#announcements"],
 ];
 
 export default async function AdminPage({ searchParams }: { searchParams: Promise<{ error?: string }> }) {
@@ -58,12 +59,12 @@ export default async function AdminPage({ searchParams }: { searchParams: Promis
       <aside className="admin-sidebar">
         <a className="admin-side-brand" href="/admin"><img src="/photo.jpg" alt="Brilliant School" /><div><b>BRILLIANT</b><span>ADMIN</span></div></a>
         <nav className="admin-side-nav">{nav.map((item, i) => <a className={i === 0 ? "active" : ""} href={`#${item.toLowerCase()}`} key={item}><span>{["⌂", "▦", "▤", "▧", "⚙"][i]}</span>{item}</a>)}</nav>
-        <div className="admin-side-bottom"><a href="/">↗ View public website</a><form action={logout}><button type="submit">⇥ Sign out</button></form></div>
+        <div className="admin-side-bottom"><a href="/">↗ View public website</a><a href="/honors">★ View Honors</a><form action={logout}><button type="submit">⇥ Sign out</button></form></div>
       </aside>
       <section className="admin-main">
         <header className="admin-topbar"><div><span className="admin-overline">BRILLIANT SCHOOL · MIRZAGUDA</span><h1>Good morning.</h1><p>Your website control centre.</p></div><div className="admin-user"><span className="admin-status" /><div><b>Superuser</b><small>Administrator</small></div></div></header>
-        <section id="overview" className="admin-section"><div className="admin-section-head"><div><span>OVERVIEW</span><h2>Everything at a glance.</h2></div><div className="admin-date">PUBLIC SITE <b>● LIVE</b></div></div><div className="admin-stats"><article><span>ENQUIRIES</span><strong>0</strong><small>No new enquiries</small></article><article><span>EVENTS</span><strong>0</strong><small>Published events</small></article><article><span>GALLERY</span><strong>5</strong><small>Uploaded school photos</small></article><article><span>ACHIEVEMENTS</span><strong>0</strong><small>Awaiting content</small></article></div></section>
-        <section id="content" className="admin-section"><div className="admin-section-head"><div><span>CONTENT MANAGEMENT</span><h2>Keep school life fresh.</h2></div><p>The public website is prepared for these collections.</p></div><div className="admin-content-grid">{contentItems.map(([title, description], index) => <article className="admin-content-card" key={title}><div className="admin-content-number">0{index + 1}</div><div><span>CONTENT</span><h3>{title}</h3><p>{description}</p></div><button type="button" title={`Manage ${title}`}>+</button></article>)}</div></section>
+        <section id="overview" className="admin-section"><div className="admin-section-head"><div><span>OVERVIEW</span><h2>Everything at a glance.</h2></div><div className="admin-date">PUBLIC SITE <b>● LIVE</b></div></div><div className="admin-stats"><article><span>ENQUIRIES</span><strong>0</strong><small>No new enquiries</small></article><article><span>EVENTS</span><strong>0</strong><small>Published events</small></article><article><span>GALLERY</span><strong>5</strong><small>Uploaded school photos</small></article><article><span>HONORS</span><strong>8</strong><small>Recognition categories</small></article></div></section>
+        <section id="content" className="admin-section"><div className="admin-section-head"><div><span>CONTENT MANAGEMENT</span><h2>Keep school life fresh.</h2></div><p>Choose a collection to manage.</p></div><div className="admin-content-grid">{contentItems.map(([title, description, href], index) => <article className="admin-content-card" key={title}><div className="admin-content-number">0{index + 1}</div><div><span>CONTENT</span><h3>{title}</h3><p>{description}</p></div><a className="admin-content-open" href={href}>↗</a></article>)}</div></section>
         <section id="admissions" className="admin-section admin-enquiries"><div className="admin-section-head"><div><span>ADMISSIONS</span><h2>Enquiries inbox.</h2></div><p>Submitted public admission enquiries will appear here when the persistent backend is connected.</p></div><div className="admin-empty"><div>↗</div><h3>No enquiries yet</h3><p>The inbox is ready for student, parent, class and contact details.</p></div></section>
         <section id="media" className="admin-section"><div className="admin-section-head"><div><span>MEDIA</span><h2>Your school gallery.</h2></div><p>Current image assets available to the public site.</p></div><div className="admin-media-grid">{["Campus.jpg", "Sports.jpg", "ActivitiesKarate.jpg", "BlueDayCelebration.jpg", "BonaluCultural.jpg"].map((image) => <div className="admin-media-card" key={image}><img src={`/${image}`} alt={image} /><span>{image.replace(".jpg", "")}</span></div>)}</div></section>
         <section id="settings" className="admin-section"><div className="admin-section-head"><div><span>SETTINGS</span><h2>Website essentials.</h2></div></div><div className="admin-settings-grid"><div><span>SCHOOL</span><b>Brilliant School — Mirzaguda Branch</b><small>SSC · English Medium</small></div><div><span>CONTACT</span><b>+91 99483 14499</b><small>brilliantschoolm@gmail.com</small></div><div><span>LOCATION</span><b>Mirzaguda, Telangana</b><small>500075 · RR District</small></div></div></section>
