@@ -14,6 +14,19 @@ function env(name: string): string {
   return value;
 }
 
+export function isAuthConfigured(): boolean {
+  return [
+    "AUTH_SECRET",
+    "SUPERUSER_EMAIL",
+    "SUPERUSER_PASSWORD_HASH",
+    "EXTENDED_P1_HASH",
+    "EXTENDED_P2_HASH",
+    "EXTENDED_P3_HASH",
+    "EXTENDED_P4_HASH",
+    "EXTENDED_P5_HASH",
+  ].every((name) => Boolean(process.env[name]));
+}
+
 function b64(value: string | Buffer): string { return Buffer.from(value).toString("base64url"); }
 function sign(payload: string): string { return createHmac("sha256", env("AUTH_SECRET")).update(payload).digest("base64url"); }
 function signed<T>(payload: T): string { const encoded = b64(JSON.stringify(payload)); return `${encoded}.${sign(encoded)}`; }
@@ -22,10 +35,12 @@ function verifySigned<T>(token: string | undefined): T | null {
   if (!token) return null;
   const [encoded, signature] = token.split(".");
   if (!encoded || !signature) return null;
-  const expected = Buffer.from(sign(encoded));
-  const actual = Buffer.from(signature);
-  if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) return null;
-  try { return JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as T; } catch { return null; }
+  try {
+    const expected = Buffer.from(sign(encoded));
+    const actual = Buffer.from(signature);
+    if (expected.length !== actual.length || !timingSafeEqual(expected, actual)) return null;
+    return JSON.parse(Buffer.from(encoded, "base64url").toString("utf8")) as T;
+  } catch { return null; }
 }
 
 export function verifyPassword(password: string, stored: string): boolean {
@@ -65,11 +80,12 @@ export function verifySession(token?: string): Session | null {
 }
 
 export function isSuperuser(email: string, password: string): boolean {
+  if (!isAuthConfigured()) return false;
   const configuredEmail = env("SUPERUSER_EMAIL").trim().toLowerCase();
   return email.trim().toLowerCase() === configuredEmail && verifyPassword(password, env("SUPERUSER_PASSWORD_HASH"));
 }
 
 export function verifyExtendedAccess(values: string[]): boolean {
-  if (values.length !== 5) return false;
+  if (!isAuthConfigured() || values.length !== 5) return false;
   return values.every((value, index) => verifyPassword(value, env(`EXTENDED_P${index + 1}_HASH`)));
 }
