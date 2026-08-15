@@ -1,3 +1,5 @@
+import SmoothScroll from "../components/SmoothScroll";
+
 const facilities = [
   { icon: "▦", title: "Smart Classrooms", text: "Interactive learning spaces designed to make every lesson more engaging." },
   { icon: "✦", title: "Study N Learn Digital Boards", text: "Our Study N Learn digital boards bring lessons and concepts to life." },
@@ -25,6 +27,7 @@ const mapsQuery = encodeURIComponent("Brilliant School, 2-88, Mirzaguda X Road, 
 export default function Home() {
   return (
     <main>
+      <SmoothScroll />
       <div className="topbar">
         <div className="container topbar-inner">
           <span>SSC Curriculum</span><span className="topbar-dot" /><span>English Medium</span><span className="topbar-dot" /><span>Mirzaguda Branch</span><a href="#contact">+91 99483 14499 →</a>
