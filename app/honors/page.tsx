@@ -1,33 +1,39 @@
 import Link from "next/link";
-import "./honors.css";
 import { getHonors } from "../../lib/honors";
+import "./honors.css";
 
-const honorTitles = [
-  "Best Student Overall",
-  "Best Student — Academics",
-  "Best Student — Sports",
-  "Best Student — Cultural & Activities",
-  "Best Captain",
-  "Special Recognition",
-];
+const honorDefinitions = [
+  ["01", "Best Student Overall", "overall"],
+  ["02", "Best Student — Academics", "academics"],
+  ["03", "Best Student — Sports", "sports"],
+  ["04", "Best Student — Cultural & Activities", "cultural"],
+  ["05", "Best House", "house"],
+  ["06", "Best Captain", "captain"],
+  ["07", "Special Recognition", "special"]
+] as const;
 
-function Person({ name, image, empty = "Not published yet" }: { name?: string; image?: string; empty?: string }) {
-  const src = image ? (image.startsWith("/") ? image : `/${image}`) : "";
-  return <div className="winner"><div className="person-avatar">{src ? <img src={src} alt="" /> : "★"}</div><strong>{name || empty}</strong></div>;
+function Person({ name, image, label }: { name?: string; image?: string; label?: string }) {
+  const display = name || "To be announced";
+  return <div className="winner"><div className="person-avatar">{image ? <img src={image} alt={display} /> : <span>★</span>}</div><div><small>{label || "RECIPIENT"}</small><strong>{display}</strong></div></div>;
 }
 
 export default function HonorsPage() {
   const data = getHonors();
-  const byTitle = Object.fromEntries(data.qualifyingHonors.map((item) => [item.title, item]));
-
+  const item = (title: string) => data.qualifyingHonors.find((x) => x.title === title) || {};
   return <main className="honors-page">
-    <header className="honors-nav"><div className="container honors-nav-inner"><Link href="/" className="honors-brand"><img src="/photo.jpg" alt="Brilliant School" /><span><b>BRILLIANT SCHOOL</b><small>Mirzaguda Branch</small></span></Link><Link href="/" className="honors-back">← Home</Link></div></header>
-    <section className="honors-hero"><div className="container"><p className="section-kicker">BRILLIANT SCHOOL · HONORS</p><h1>Eight honors.<br /><em>One highest.</em></h1><p>Achievement, leadership and recognition — kept simple.</p></div></section>
-    <section className="section highest-honor-section"><div className="container"><article className="highest-honor-card"><div className="highest-honor-mark">★</div><div><p className="section-kicker">01 · THE HIGHEST HONOR</p><h2>Highest <span>Honor</span></h2><p>Chosen from the recipients of the six qualifying student honors. Students in <strong>6th grade and above</strong> vote, one vote each.</p><div className="vote-note"><b>STUDENT VOTE</b><span>No self-voting · highest valid count wins</span></div><Person name={data.highestHonor.winner} image={data.highestHonor.image} empty="Winner to be announced" /></div></article></div></section>
-    <section className="honors-section"><div className="container"><div className="honors-title"><div><p className="section-kicker">02 · QUALIFYING HONORS</p><h2>The six that reach the <span>ballot.</span></h2></div><p>The winners of these six honors become the Highest Honor candidates.</p></div><div className="honor-cards">{honorTitles.map((title, i) => { const item = byTitle[title] || {}; return <article className="honor-card-new" key={title}><div><span className="num">0{i + 2}</span><h3>{title}</h3></div><Person name={item.winner} image={item.image} /></article>; })}</div></div></section>
-    <section className="honors-section alt"><div className="container"><div className="honors-title"><div><p className="section-kicker">03 · BEST HOUSE</p><h2>Collective <span>excellence.</span></h2></div><p>One award for the House with the strongest overall performance.</p></div><div className="honor-card-new" style={{maxWidth:520}}><div><span className="num">08</span><h3>Best House</h3></div><Person name={data.bestHouse.winner} image={data.bestHouse.image} empty="Winner to be announced" /></div></div></section>
-    <section className="honors-section"><div className="container"><div className="honors-title"><div><p className="section-kicker">04 · STUDENT LEADERSHIP</p><h2>Our <span>captains.</span></h2></div><p>One current holder per position. Photos and names can be published from the administrator console.</p></div><div className="captain-grid">{data.captains.map((captain) => <article className="captain-card" key={captain.role}><img className="captain-photo" src={captain.image ? (captain.image.startsWith("/") ? captain.image : `/${captain.image}`) : "/photo.jpg"} alt={captain.name || captain.role} /><div className="captain-info"><small>CURRENT HOLDER</small><h3>{captain.role}</h3><p>{captain.name || "Name to be added"}</p></div></article>)}</div></div></section>
-    <section className="honor-footer-note"><div className="container"><div><h2>Recognition should feel earned.</h2><p>Achievement first. Highest Honor last.</p></div><Link href="/">Return to school website →</Link></div></section>
-    <footer className="honors-footer"><div className="container"><span>© 2026 Brilliant School — Mirzaguda Branch</span><Link href="/ADMINISTRATIVEHALL">Administrator</Link></div></footer>
+    <header className="honors-nav"><div className="container honors-nav-inner"><Link href="/" className="honors-brand"><img src="/photo.jpg" alt="Brilliant School" /><span><b>BRILLIANT SCHOOL</b><small>Mirzaguda Branch</small></span></Link><Link href="/" className="honors-back">← Back to school</Link></div></header>
+
+    <section className="honors-hero"><div className="container"><p className="section-kicker">BRILLIANT SCHOOL · LEADERSHIP & RECOGNITION</p><h1>Honors that<br /><em>celebrate excellence.</em></h1><p>Recognising achievement, leadership, service, character and the students who make Brilliant School stronger.</p></div></section>
+
+    <section className="highest-honor-section section"><div className="container"><article className="highest-honor-card"><div className="highest-honor-mark">★</div><div><p className="section-kicker">THE HIGHEST HONOR</p><h2>Highest <span>Honor.</span></h2><p>The final school-wide distinction. Only a student who has already received one of the recognised honors can be considered.</p><Person name={data.highestHonor.winner} image={data.highestHonor.image} label="RECIPIENT" /><div className="vote-note"><b>STUDENT VOTE</b><span>Students from Class 6 and above vote among the eligible honor recipients.</span></div></div></article></div></section>
+
+    <section className="honors-section"><div className="container"><div className="honors-title"><div><p className="section-kicker">THE HONORS PROGRAMME</p><h2>Seven awards. <span>One standard.</span></h2></div><p>These are the seven honors that lead into the Highest Honor selection. Winners can be updated through the Administrative Hall.</p></div><div className="honor-cards">{honorDefinitions.map(([no,title,key]) => { const x = key === "house" ? data.bestHouse : key === "overall" ? item("Best Student Overall") : key === "academics" ? item("Best Student — Academics") : key === "sports" ? item("Best Student — Sports") : key === "cultural" ? item("Best Student — Cultural & Activities") : key === "captain" ? item("Best Captain") : item("Special Recognition"); return <article className="honor-card-new" key={title}><div><span className="num">{no}</span><h3>{title}</h3></div><Person name={x.winner} image={x.image} /></article>; })}</div></div></section>
+
+    <section className="honors-section alt"><div className="container"><div className="honors-title"><div><p className="section-kicker">CORE STUDENT LEADERSHIP</p><h2>Meet the <span>captains.</span></h2></div><p>Each captaincy has one current holder. The Administrative Hall can change both the position name and the holder when the school structure changes.</p></div><div className="captain-grid">{data.captainRoles.map((role) => <article className="captain-card" key={role.id}><div className="captain-photo">{role.image && <img src={role.image} alt={role.name || role.title} />}</div><div className="captain-info"><small>CAPTAINCY</small><h3>{role.title}</h3><p>{role.name || "Holder to be announced"}</p></div></article>)}</div></div></section>
+
+    <section className="honors-section"><div className="container"><div className="honors-title"><div><p className="section-kicker">HOUSE LEADERSHIP</p><h2>Every House has its <span>leaders.</span></h2></div><p>House names, Captains and Vice-Captains are all maintained from the Administrative Hall.</p></div><div className="house-grid">{data.houses.map((house) => <article className="house-card" key={house.id}><div className="house-heading"><span>HOUSE</span><h3>{house.name}</h3></div><div className="house-leader"><div className="person-avatar">{house.captain.image && <img src={house.captain.image} alt={house.captain.name || "House Captain"} />}</div><div><small>CAPTAIN</small><strong>{house.captain.name || "To be announced"}</strong></div></div><div className="house-leader"><div className="person-avatar">{house.viceCaptain.image && <img src={house.viceCaptain.image} alt={house.viceCaptain.name || "House Vice-Captain"} />}</div><div><small>VICE-CAPTAIN</small><strong>{house.viceCaptain.name || "To be announced"}</strong></div></div></article>)}</div></div></section>
+
+    <section className="honor-footer-note"><div className="container"><div><h2>Recognition should last.</h2><p>Leadership and achievement deserve a place in the school's story.</p></div><Link href="/">Return to Brilliant School →</Link></div></section>
+    <footer className="honors-footer"><div className="container"><span>© 2026 Brilliant School — Mirzaguda Branch</span><Link href="/">Back to school website →</Link></div></footer>
   </main>;
 }
