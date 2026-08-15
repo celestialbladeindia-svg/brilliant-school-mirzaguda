@@ -1,12 +1,12 @@
 {
-  "highestHonor": { "winner": "", "image": "" },
+  "highestHonor": { "winner": "", "image": "", "className": "", "rollNumber": "" },
   "qualifyingHonors": [
-    { "title": "Best Student Overall", "winner": "", "image": "" },
-    { "title": "Best Student — Academics", "winner": "", "image": "" },
-    { "title": "Best Student — Sports", "winner": "", "image": "" },
-    { "title": "Best Student — Cultural & Activities", "winner": "", "image": "" },
-    { "title": "Best Captain", "winner": "", "image": "" },
-    { "title": "Special Recognition", "winner": "", "image": "" }
+    { "title": "Best Student Overall", "winner": "", "image": "", "className": "", "rollNumber": "" },
+    { "title": "Best Student — Academics", "winner": "", "image": "", "className": "", "rollNumber": "" },
+    { "title": "Best Student — Sports", "winner": "", "image": "", "className": "", "rollNumber": "" },
+    { "title": "Best Student — Cultural & Activities", "winner": "", "image": "", "className": "", "rollNumber": "" },
+    { "title": "Best Captain", "winner": "", "image": "", "className": "", "rollNumber": "" },
+    { "title": "Special Recognition", "winner": "", "image": "", "className": "", "rollNumber": "" }
   ],
   "bestHouse": { "winner": "", "image": "" },
   "captainRoles": [
