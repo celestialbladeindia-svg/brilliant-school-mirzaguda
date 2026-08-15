@@ -1,0 +1,20 @@
+{
+  "highestHonor": { "winner": "", "image": "" },
+  "qualifyingHonors": [
+    { "title": "Best Student Overall", "winner": "", "image": "" },
+    { "title": "Best Student — Academics", "winner": "", "image": "" },
+    { "title": "Best Student — Sports", "winner": "", "image": "" },
+    { "title": "Best Student — Cultural & Activities", "winner": "", "image": "" },
+    { "title": "Best Captain", "winner": "", "image": "" },
+    { "title": "Special Recognition", "winner": "", "image": "" }
+  ],
+  "bestHouse": { "winner": "", "image": "" },
+  "captains": [
+    { "role": "School Captain", "name": "", "image": "" },
+    { "role": "School Vice-Captain", "name": "", "image": "" },
+    { "role": "House Captain", "name": "", "image": "" },
+    { "role": "House Vice-Captain", "name": "", "image": "" },
+    { "role": "Sports Captain", "name": "", "image": "" },
+    { "role": "Sports Vice-Captain", "name": "", "image": "" }
+  ]
+}
