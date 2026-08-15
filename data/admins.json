@@ -1,0 +1,12 @@
+{
+  "admins": [
+    {
+      "id": "maximum-authority",
+      "username": "MaximumAuthority",
+      "passwordHash": "mFr_kvQOXk9KhYthCpirSWVbnKfNPp2imlVF24uUwCD9F7z008UEL2rYEqN4K69AT2Jkhs4QJ_Qghqcg6sn9WQ",
+      "role": "superuser",
+      "enabled": true,
+      "permissions": ["all"]
+    }
+  ]
+}
