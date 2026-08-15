@@ -1,12 +1,9 @@
 import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
 
 export const SESSION_COOKIE = "brilliant_admin_session";
-export const PENDING_COOKIE = "brilliant_admin_pending";
 export const SESSION_TTL_SECONDS = 60 * 60 * 8;
-export const PENDING_TTL_SECONDS = 60 * 10;
 
 type Session = { sub: string; role: "superuser"; exp: number };
-type Pending = { sub: string; role: "superuser-pending"; exp: number };
 
 function env(name: string): string {
   const value = process.env[name];
@@ -15,16 +12,7 @@ function env(name: string): string {
 }
 
 export function isAuthConfigured(): boolean {
-  return [
-    "AUTH_SECRET",
-    "SUPERUSER_EMAIL",
-    "SUPERUSER_PASSWORD_HASH",
-    "EXTENDED_P1_HASH",
-    "EXTENDED_P2_HASH",
-    "EXTENDED_P3_HASH",
-    "EXTENDED_P4_HASH",
-    "EXTENDED_P5_HASH",
-  ].every((name) => Boolean(process.env[name]));
+  return ["AUTH_SECRET", "SUPERUSER_EMAIL", "SUPERUSER_PASSWORD_HASH"].every((name) => Boolean(process.env[name]));
 }
 
 function b64(value: string | Buffer): string { return Buffer.from(value).toString("base64url"); }
@@ -59,16 +47,6 @@ export function createPasswordHash(password: string): string {
   return `${salt}:${b64(hash)}`;
 }
 
-export function createPendingSession(email: string): string {
-  return signed({ sub: email, role: "superuser-pending", exp: Math.floor(Date.now() / 1000) + PENDING_TTL_SECONDS } satisfies Pending);
-}
-
-export function verifyPending(token?: string): Pending | null {
-  const pending = verifySigned<Pending>(token);
-  if (!pending || pending.role !== "superuser-pending" || pending.exp < Math.floor(Date.now() / 1000)) return null;
-  return pending;
-}
-
 export function createSession(email: string): string {
   return signed({ sub: email, role: "superuser", exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS } satisfies Session);
 }
@@ -83,9 +61,4 @@ export function isSuperuser(email: string, password: string): boolean {
   if (!isAuthConfigured()) return false;
   const configuredEmail = env("SUPERUSER_EMAIL").trim().toLowerCase();
   return email.trim().toLowerCase() === configuredEmail && verifyPassword(password, env("SUPERUSER_PASSWORD_HASH"));
-}
-
-export function verifyExtendedAccess(values: string[]): boolean {
-  if (!isAuthConfigured() || values.length !== 5) return false;
-  return values.every((value, index) => verifyPassword(value, env(`EXTENDED_P${index + 1}_HASH`)));
 }
