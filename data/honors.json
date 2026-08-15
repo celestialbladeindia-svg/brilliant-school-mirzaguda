@@ -9,12 +9,20 @@
     { "title": "Special Recognition", "winner": "", "image": "" }
   ],
   "bestHouse": { "winner": "", "image": "" },
-  "captains": [
-    { "role": "School Captain", "name": "", "image": "" },
-    { "role": "School Vice-Captain", "name": "", "image": "" },
-    { "role": "House Captain", "name": "", "image": "" },
-    { "role": "House Vice-Captain", "name": "", "image": "" },
-    { "role": "Sports Captain", "name": "", "image": "" },
-    { "role": "Sports Vice-Captain", "name": "", "image": "" }
+  "captainRoles": [
+    { "id": "school-captain", "title": "School Captain", "name": "", "image": "" },
+    { "id": "school-vice-captain", "title": "School Vice Captain", "name": "", "image": "" },
+    { "id": "cca-captain", "title": "CCA Captain", "name": "", "image": "" },
+    { "id": "cca-vice-captain", "title": "CCA Vice-Captain", "name": "", "image": "" },
+    { "id": "sports-captain", "title": "Sports Captain", "name": "", "image": "" },
+    { "id": "sports-vice-captain", "title": "Sports Vice-Captain", "name": "", "image": "" },
+    { "id": "cleanliness-captain", "title": "Cleanliness Captain", "name": "", "image": "" },
+    { "id": "cleanliness-vice-captain", "title": "Cleanliness Vice-Captain", "name": "", "image": "" }
+  ],
+  "houses": [
+    { "id": "house-1", "name": "House 1", "captain": { "name": "", "image": "" }, "viceCaptain": { "name": "", "image": "" } },
+    { "id": "house-2", "name": "House 2", "captain": { "name": "", "image": "" }, "viceCaptain": { "name": "", "image": "" } },
+    { "id": "house-3", "name": "House 3", "captain": { "name": "", "image": "" }, "viceCaptain": { "name": "", "image": "" } },
+    { "id": "house-4", "name": "House 4", "captain": { "name": "", "image": "" }, "viceCaptain": { "name": "", "image": "" } }
   ]
 }
