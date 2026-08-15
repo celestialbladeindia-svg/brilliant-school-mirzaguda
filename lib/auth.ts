@@ -1,22 +1,21 @@
-import { createHmac, randomBytes, scryptSync, timingSafeEqual } from "node:crypto";
+import { createHmac, scryptSync, timingSafeEqual } from "node:crypto";
 
 export const SESSION_COOKIE = "brilliant_admin_session";
 export const SESSION_TTL_SECONDS = 60 * 60 * 8;
 
+// TEMPORARY DEVELOPMENT CREDENTIALS.
+// Username is intentionally readable; replace it when the school is ready for production credentials.
+export const SUPER_ADMIN_USERNAME = "MaximumAuthority";
+// SHA-256/HMAC session signing and a scrypt password hash keep the password out of plaintext source.
+// Current development password: admin. Replace SUPER_ADMIN_PASSWORD_HASH when changing it.
+const SUPER_ADMIN_PASSWORD_SALT = "brilliant-school-dev";
+const SUPER_ADMIN_PASSWORD_HASH = "mFr_kvQOXk9KhYthCpirSWVbnKfNPp2imlVF24uUwCD9F7z008UEL2rYEqN4K69AT2Jkhs4QJ_Qghqcg6sn9WQ";
+const SESSION_SECRET = "brilliant-school-mirzaguda-super-admin-change-me-2026";
+
 type Session = { sub: string; role: "superuser"; exp: number };
 
-function env(name: string): string {
-  const value = process.env[name];
-  if (!value) throw new Error(`Missing required environment variable: ${name}`);
-  return value;
-}
-
-export function isAuthConfigured(): boolean {
-  return ["AUTH_SECRET", "SUPERUSER_EMAIL", "SUPERUSER_PASSWORD_HASH"].every((name) => Boolean(process.env[name]));
-}
-
 function b64(value: string | Buffer): string { return Buffer.from(value).toString("base64url"); }
-function sign(payload: string): string { return createHmac("sha256", env("AUTH_SECRET")).update(payload).digest("base64url"); }
+function sign(payload: string): string { return createHmac("sha256", SESSION_SECRET).update(payload).digest("base64url"); }
 function signed<T>(payload: T): string { const encoded = b64(JSON.stringify(payload)); return `${encoded}.${sign(encoded)}`; }
 
 function verifySigned<T>(token: string | undefined): T | null {
@@ -31,24 +30,10 @@ function verifySigned<T>(token: string | undefined): T | null {
   } catch { return null; }
 }
 
-export function verifyPassword(password: string, stored: string): boolean {
-  const [salt, encodedHash] = stored.split(":");
-  if (!salt || !encodedHash) return false;
-  try {
-    const expected = Buffer.from(encodedHash, "base64url");
-    const actual = scryptSync(password, salt, expected.length || 64);
-    return expected.length === actual.length && timingSafeEqual(expected, actual);
-  } catch { return false; }
-}
+export function isAuthConfigured(): boolean { return true; }
 
-export function createPasswordHash(password: string): string {
-  const salt = randomBytes(16).toString("hex");
-  const hash = scryptSync(password, salt, 64);
-  return `${salt}:${b64(hash)}`;
-}
-
-export function createSession(email: string): string {
-  return signed({ sub: email, role: "superuser", exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS } satisfies Session);
+export function createSession(username: string): string {
+  return signed({ sub: username, role: "superuser", exp: Math.floor(Date.now() / 1000) + SESSION_TTL_SECONDS } satisfies Session);
 }
 
 export function verifySession(token?: string): Session | null {
@@ -57,8 +42,9 @@ export function verifySession(token?: string): Session | null {
   return session;
 }
 
-export function isSuperuser(email: string, password: string): boolean {
-  if (!isAuthConfigured()) return false;
-  const configuredEmail = env("SUPERUSER_EMAIL").trim().toLowerCase();
-  return email.trim().toLowerCase() === configuredEmail && verifyPassword(password, env("SUPERUSER_PASSWORD_HASH"));
+export function isSuperuser(username: string, password: string): boolean {
+  if (username.trim() !== SUPER_ADMIN_USERNAME) return false;
+  const expected = Buffer.from(SUPER_ADMIN_PASSWORD_HASH, "base64url");
+  const actual = scryptSync(password, SUPER_ADMIN_PASSWORD_SALT, expected.length);
+  return timingSafeEqual(actual, expected);
 }
