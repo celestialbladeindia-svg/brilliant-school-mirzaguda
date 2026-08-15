@@ -21,7 +21,7 @@ const socialLinks = [
   { label: "YouTube", handle: "@brilliantschoolmz", href: "https://www.youtube.com/@brilliantschoolmz" },
 ];
 const mapsQuery = encodeURIComponent("Brilliant School, 2-88, Mirzaguda X Road, Mirzaguda, Janawada, Shankarpally, Telangana 500075");
-const campusPhoto = "/Campus.jpg";
+const campusPhoto = "/Screenshot_20260815_110638_Maps.jpg";
 
 export default function Home() {
   return (
