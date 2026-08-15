@@ -22,5 +22,6 @@
     {"label":"Activities","image":"/ActivitiesKarate.jpg"},
     {"label":"Cultural","image":"/BonaluCultural.jpg"},
     {"label":"Sports","image":"/Sports.jpg"}
-  ]
+  ],
+  "houses": []
 }
