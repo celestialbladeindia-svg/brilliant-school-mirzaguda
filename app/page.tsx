@@ -1,7 +1,7 @@
 const facilities = [
   { icon: "▦", title: "Smart Classrooms", text: "Interactive learning spaces designed to make every lesson more engaging." },
-  { icon: "✦", title: "Digital Boards", text: "Technology-enabled classrooms that bring concepts to life." },
-  { icon: "◈", title: "Study N Learn", text: "Digital learning support that helps students learn with confidence." },
+  { icon: "✦", title: "Study N Learn Digital Boards", text: "Our Study N Learn digital boards bring lessons and concepts to life." },
+  { icon: "◈", title: "Projectors & TVs", text: "Projectors and classroom TVs support visual, multimedia and interactive learning." },
   { icon: "⌁", title: "Playground", text: "Space for sport, movement, teamwork and healthy competition." },
 ];
 
@@ -14,6 +14,12 @@ const gallery = [
   { label: "Sports", className: "gallery-four" },
 ];
 
+const socialLinks = [
+  { label: "Instagram", handle: "@brilliant_school_mirzaguda", href: "https://www.instagram.com/brilliant_school_mirzaguda/" },
+  { label: "Facebook", handle: "Brilliant School Mirzaguda", href: "https://www.facebook.com/" },
+  { label: "YouTube", handle: "@brilliantschoolmz", href: "https://www.youtube.com/@brilliantschoolmz" },
+];
+
 export default function Home() {
   return (
     <main>
@@ -21,15 +27,17 @@ export default function Home() {
         <div className="container topbar-inner">
           <span>SSC Curriculum</span>
           <span className="topbar-dot" />
+          <span>English Medium</span>
+          <span className="topbar-dot" />
           <span>Mirzaguda Branch</span>
-          <a href="#contact">Contact the school →</a>
+          <a href="#contact">+91 99483 14499 →</a>
         </div>
       </div>
 
       <header className="navbar">
         <div className="container nav-inner">
           <a className="brand" href="#home" aria-label="Brilliant School home">
-            <img src="/logo.png" alt="Brilliant School logo" />
+            <img src="/logo.svg" alt="Brilliant School logo" />
             <span><strong>BRILLIANT</strong><small>SCHOOL · MIRZAGUDA</small></span>
           </a>
           <nav aria-label="Primary navigation">
@@ -93,7 +101,7 @@ export default function Home() {
             <h2>A place to learn.<br /><span>A place to become.</span></h2>
           </div>
           <div className="about-copy">
-            <p className="lead">Brilliant School — Mirzaguda Branch is an SSC school built around meaningful learning, strong foundations and the confidence to step into the world.</p>
+            <p className="lead">Brilliant School — Mirzaguda Branch is a Government of Telangana recognised English-medium SSC school built around meaningful learning, strong foundations and the confidence to step into the world.</p>
             <p>We aim to create an environment where students can ask questions, discover their strengths, participate beyond the classroom and grow into thoughtful, capable individuals.</p>
             <a className="text-link" href="#contact">Learn more about Brilliant School <span>→</span></a>
           </div>
@@ -162,12 +170,19 @@ export default function Home() {
 
       <section id="contact" className="section contact-section">
         <div className="container contact-grid">
-          <div><p className="section-kicker">08 · FIND US</p><h2>Come say<br /><span>hello.</span></h2><p className="contact-intro">Brilliant School — Mirzaguda Branch<br />2-88, Mirzaguda X Road, Mirzaguda (V),<br />Janawada, Shankarpally (M), RR District, Telangana — 500075</p><div className="contact-links"><a href="mailto:school@example.com">Email the school <span>↗</span></a><a href="tel:+910000000000">Call the school <span>↗</span></a></div></div>
-          <div className="contact-card"><div className="map-placeholder"><div className="map-pin">✦</div><span>Mirzaguda</span><small>Map integration placeholder</small></div><div className="contact-card-bottom"><div><span>Languages</span><b>Hindi · Telugu · English</b></div><div><span>Curriculum</span><b>SSC</b></div></div></div>
+          <div><p className="section-kicker">08 · FIND US</p><h2>Come say<br /><span>hello.</span></h2><p className="contact-intro">Brilliant School — Mirzaguda Branch<br />2-88, Mirzaguda X Road, Mirzaguda (V),<br />Janawada, Shankarpally (M), RR District, Telangana — 500075</p><div className="contact-links"><a href="mailto:brilliantschoolm@gmail.com">brilliantschoolm@gmail.com <span>↗</span></a><a href="tel:+919948314499">+91 99483 14499 <span>↗</span></a></div></div>
+          <div className="contact-card"><div className="map-placeholder"><div className="map-pin">✦</div><span>Mirzaguda</span><small>2-88, Mirzaguda X Road · 500075</small></div><div className="contact-card-bottom"><div><span>Languages</span><b>Hindi · Telugu · English</b></div><div><span>Curriculum</span><b>SSC · English Medium</b></div></div></div>
         </div>
       </section>
 
-      <footer className="footer"><div className="container footer-main"><div className="footer-brand"><img src="/logo.png" alt="Brilliant School"/><div><strong>BRILLIANT SCHOOL</strong><span>Mirzaguda Branch · Knowledge is Power</span></div></div><div className="footer-nav"><a href="#about">About</a><a href="#admissions">Admissions</a><a href="#facilities">Facilities</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div><div className="socials"><a href="#">Instagram</a><a href="#">Facebook</a><a href="#">YouTube</a></div></div><div className="container footer-bottom"><span>© 2026 Brilliant School — Mirzaguda Branch</span><span>Public website · Private portal coming separately</span></div></footer>
+      <section className="section social-section">
+        <div className="container">
+          <div className="section-head"><div><p className="section-kicker">09 · STAY CONNECTED</p><h2>Follow <span>school life.</span></h2></div><p>Find Brilliant School — Mirzaguda on our official social channels.</p></div>
+          <div className="social-grid">{socialLinks.map((social, index) => <a className="social-card" href={social.href} target="_blank" rel="noreferrer" key={social.label}><span>0{index + 1}</span><div><small>{social.label}</small><b>{social.handle}</b></div><i>↗</i></a>)}</div>
+        </div>
+      </section>
+
+      <footer className="footer"><div className="container footer-main"><div className="footer-brand"><img src="/logo.svg" alt="Brilliant School"/><div><strong>BRILLIANT SCHOOL</strong><span>Mirzaguda Branch · Knowledge is Power</span></div></div><div className="footer-nav"><a href="#about">About</a><a href="#admissions">Admissions</a><a href="#facilities">Facilities</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></div><div className="socials">{socialLinks.map((social) => <a href={social.href} target="_blank" rel="noreferrer" key={social.label}>{social.label}</a>)}</div></div><div className="container footer-bottom"><span>© 2026 Brilliant School — Mirzaguda Branch</span><span>Public website · Private portal coming separately</span></div></footer>
     </main>
   );
 }
