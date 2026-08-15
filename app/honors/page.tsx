@@ -1,14 +1,5 @@
 import Link from "next/link";
 
-const voteHonors = [
-  "Best Student Overall",
-  "Best Student — Academics",
-  "Best Student — Sports",
-  "Best Student — Cultural & Activities",
-  "Best Captain",
-  "Special Recognition",
-];
-
 const leadership = [
   { role: "School Captain", place: "Captain" },
   { role: "School Vice-Captain", place: "Vice-Captain" },
@@ -40,9 +31,9 @@ export default function HonorsPage() {
 
       <section className="section qualifying-honors"><div className="container"><div className="section-head"><div><p className="section-kicker">THE SIX QUALIFYING HONORS</p><h2>The path to <span>Highest Honor.</span></h2></div><p>These are the six individual honors whose recipients qualify for the final Highest Honor ballot.</p></div><div className="honor-grid">{honors.slice(0, 6).map((honor) => <article className="honor-card" key={honor.title}><span>{honor.no}</span><div><small>QUALIFYING HONOR</small><h3>{honor.title}</h3><p>{honor.text}</p></div><b>↗</b></article>)}</div></div></section>
 
-      <section className="section leadership-section"><div className="container"><div className="section-head"><div><p className="section-kicker">STUDENT LEADERSHIP</p><h2>Meet the <span>captains.</span></h2></div><p>Each captain role has a permanent place for its current holder and room to record Best and Second Best results.</p></div><div className="leadership-grid">{leadership.map((item) => <article className="leader-card" key={item.role}><div className="leader-role"><small>{item.place.toUpperCase()}</small><h3>{item.role}</h3></div><div className="leader-rank"><div><span>BEST</span><b>Name to be added</b></div><div><span>SECOND BEST</span><b>Name to be added</b></div></div></article>)}</div></div></section>
+      <section className="section leadership-section"><div className="container"><div className="section-head"><div><p className="section-kicker">STUDENT LEADERSHIP</p><h2>Meet the <span>captains.</span></h2></div><p>Each captain role has one place for its current holder. Award results are kept in the separate honors section.</p></div><div className="leadership-grid">{leadership.map((item) => <article className="leader-card" key={item.role}><div className="leader-role"><small>{item.place.toUpperCase()}</small><h3>{item.role}</h3></div><div className="leader-holder"><span>CURRENT HOLDER</span><b>Name to be added</b></div></article>)}</div></div></section>
 
-      <section className="section honors-list"><div className="container"><div className="section-head"><div><p className="section-kicker">THE HONORS PROGRAMME</p><h2>Eight honors. <span>One highest.</span></h2></div><p>Seven honors recognise specific achievement. Best House recognises collective performance. Highest Honor stands above them all.</p></div><div className="honor-grid">{honors.map((honor) => <article className="honor-card" key={honor.title}><span>{honor.no}</span><div><small>HONOR CATEGORY</small><h3>{honor.title}</h3><p>{honor.text}</p></div><b>↗</b></article>)}</div></div></section>
+      <section className="section honors-list"><div className="container"><div className="section-head"><div><p className="section-kicker">THE HONORS PROGRAMME</p><h2>Eight honors. <span>One highest.</span></h2></div><p>Seven honors recognise specific achievement. Best House recognises collective performance. Highest Honor stands above them all.</p></div><div className="honor-grid"><article className="honor-card"><span>01</span><div><small>HIGHEST HONOR</small><h3>Highest Honor</h3><p>The school’s top student recognition, awarded through the 6th+ student vote among the six qualifying honor recipients.</p></div><b>★</b></article>{honors.map((honor) => <article className="honor-card" key={honor.title}><span>{honor.no}</span><div><small>HONOR CATEGORY</small><h3>{honor.title}</h3><p>{honor.text}</p></div><b>↗</b></article>)}</div></div></section>
       <section className="honors-quote"><div className="container"><p>“Knowledge is Power”</p><span>Every achievement begins with the courage to learn, participate and grow.</span></div></section>
       <footer className="footer"><div className="container footer-bottom"><span>© 2026 Brilliant School — Mirzaguda Branch</span><Link href="/">Back to school website →</Link></div></footer>
     </main>
