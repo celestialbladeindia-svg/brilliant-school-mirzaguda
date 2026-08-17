@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import "./animations.css";
 import "./premium-ui.css";
+import "./chrome.css";
 import BootSplash from "../components/BootSplash";
 import MotionEnhancer from "../components/MotionEnhancer";
 import InteractiveChrome from "../components/InteractiveChrome";
