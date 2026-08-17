@@ -6,7 +6,7 @@ export default function BootSplash() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const timer = window.setTimeout(() => setVisible(false), 3200);
+    const timer = window.setTimeout(() => setVisible(false), 4800);
     return () => window.clearTimeout(timer);
   }, []);
 
