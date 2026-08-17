@@ -6,6 +6,11 @@ export const SESSION_COOKIE = "brilliant_admin_session";
 export const SESSION_TTL_SECONDS = 60 * 60 * 8;
 const LEGACY_PASSWORD_SALT = "brilliant-school-dev";
 const SESSION_SECRET = process.env.SESSION_SECRET || process.env.AUTH_SECRET || "";
+const LOGIN_WINDOW_MS = 15 * 60 * 1000;
+const LOGIN_MAX_ATTEMPTS = 5;
+const LOGIN_LOCKOUT_MS = 15 * 60 * 1000;
+type LoginBucket = { attempts: number; firstAt: number; lockedUntil: number };
+const loginBuckets = new Map<string, LoginBucket>();
 
 type AdminRecord = { id: string; username: string; passwordHash: string; role: "admin" | "superuser"; enabled: boolean; permissions: string[] };
 export type Session = { sub: string; role: "admin" | "superuser"; permissions: string[]; exp: number };
@@ -40,6 +45,37 @@ function verifySigned<T>(token?: string): T | null {
   } catch {
     return null;
   }
+}
+
+function cleanupLoginBuckets(now: number) {
+  for (const [key, bucket] of loginBuckets) {
+    if (bucket.lockedUntil < now && bucket.firstAt + LOGIN_WINDOW_MS < now) loginBuckets.delete(key);
+  }
+}
+
+export function loginAttemptAllowed(identity: string) {
+  const now = Date.now();
+  cleanupLoginBuckets(now);
+  const key = identity.trim().slice(0, 256) || "unknown";
+  const bucket = loginBuckets.get(key);
+  if (!bucket) return true;
+  return bucket.lockedUntil <= now;
+}
+
+export function recordLoginFailure(identity: string) {
+  const now = Date.now();
+  cleanupLoginBuckets(now);
+  const key = identity.trim().slice(0, 256) || "unknown";
+  const previous = loginBuckets.get(key);
+  const bucket = !previous || previous.firstAt + LOGIN_WINDOW_MS < now
+    ? { attempts: 1, firstAt: now, lockedUntil: 0 }
+    : { ...previous, attempts: previous.attempts + 1 };
+  if (bucket.attempts >= LOGIN_MAX_ATTEMPTS) bucket.lockedUntil = now + LOGIN_LOCKOUT_MS;
+  loginBuckets.set(key, bucket);
+}
+
+export function clearLoginFailures(identity: string) {
+  loginBuckets.delete(identity.trim().slice(0, 256) || "unknown");
 }
 
 export function passwordHashForStorage(password: string) {
