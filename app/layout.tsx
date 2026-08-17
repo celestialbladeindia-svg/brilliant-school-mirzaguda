@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import "./globals.css";
 import "./animations.css";
+import "./premium-ui.css";
+import "./boot.css";
+import BootSplash from "../components/BootSplash";
+import MotionEnhancer from "../components/MotionEnhancer";
 
 export const metadata: Metadata = {
   title: "Brilliant School — Mirzaguda Branch",
@@ -11,7 +15,11 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <BootSplash />
+        <MotionEnhancer />
+        {children}
+      </body>
     </html>
   );
 }
