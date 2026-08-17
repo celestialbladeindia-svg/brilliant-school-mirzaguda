@@ -1,28 +1,156 @@
 {
-  "highestHonor": { "winner": "", "image": "", "className": "", "rollNumber": "" },
+  "highestHonor": {
+    "winner": "Dheeraj",
+    "image": "/honors/IMG-20260806-WA0007.jpg",
+    "className": "10-A",
+    "rollNumber": "5"
+  },
   "qualifyingHonors": [
-    { "title": "Best Student Overall", "winner": "", "image": "", "className": "", "rollNumber": "" },
-    { "title": "Best Student — Academics", "winner": "", "image": "", "className": "", "rollNumber": "" },
-    { "title": "Best Student — Sports", "winner": "", "image": "", "className": "", "rollNumber": "" },
-    { "title": "Best Student — Cultural & Activities", "winner": "", "image": "", "className": "", "rollNumber": "" },
-    { "title": "Best Captain", "winner": "", "image": "", "className": "", "rollNumber": "" },
-    { "title": "Special Recognition", "winner": "", "image": "", "className": "", "rollNumber": "" }
+    {
+      "title": "Best Student Overall",
+      "winner": "",
+      "image": "",
+      "className": "",
+      "rollNumber": ""
+    },
+    {
+      "title": "Best Student — Academics",
+      "winner": "",
+      "image": "",
+      "className": "",
+      "rollNumber": ""
+    },
+    {
+      "title": "Best Student — Sports",
+      "winner": "",
+      "image": "",
+      "className": "",
+      "rollNumber": ""
+    },
+    {
+      "title": "Best Student — Cultural & Activities",
+      "winner": "",
+      "image": "",
+      "className": "",
+      "rollNumber": ""
+    },
+    {
+      "title": "Best Captain",
+      "winner": "",
+      "image": "",
+      "className": "",
+      "rollNumber": ""
+    },
+    {
+      "title": "Special Recognition",
+      "winner": "",
+      "image": "",
+      "className": "",
+      "rollNumber": ""
+    }
   ],
-  "bestHouse": { "winner": "", "image": "" },
+  "bestHouse": {
+    "winner": "",
+    "image": ""
+  },
   "captainRoles": [
-    { "id": "school-captain", "title": "School Captain", "name": "", "image": "" },
-    { "id": "school-vice-captain", "title": "School Vice Captain", "name": "", "image": "" },
-    { "id": "cca-captain", "title": "CCA Captain", "name": "", "image": "" },
-    { "id": "cca-vice-captain", "title": "CCA Vice-Captain", "name": "", "image": "" },
-    { "id": "sports-captain", "title": "Sports Captain", "name": "", "image": "" },
-    { "id": "sports-vice-captain", "title": "Sports Vice-Captain", "name": "", "image": "" },
-    { "id": "cleanliness-captain", "title": "Cleanliness Captain", "name": "", "image": "" },
-    { "id": "cleanliness-vice-captain", "title": "Cleanliness Vice-Captain", "name": "", "image": "" }
+    {
+      "id": "school-captain",
+      "title": "School Captain",
+      "name": "",
+      "image": ""
+    },
+    {
+      "id": "school-vice-captain",
+      "title": "School Vice Captain",
+      "name": "",
+      "image": ""
+    },
+    {
+      "id": "cca-captain",
+      "title": "CCA Captain",
+      "name": "",
+      "image": ""
+    },
+    {
+      "id": "cca-vice-captain",
+      "title": "CCA Vice-Captain",
+      "name": "",
+      "image": ""
+    },
+    {
+      "id": "sports-captain",
+      "title": "Sports Captain",
+      "name": "",
+      "image": ""
+    },
+    {
+      "id": "sports-vice-captain",
+      "title": "Sports Vice-Captain",
+      "name": "",
+      "image": ""
+    },
+    {
+      "id": "cleanliness-captain",
+      "title": "Cleanliness Captain",
+      "name": "",
+      "image": ""
+    },
+    {
+      "id": "cleanliness-vice-captain",
+      "title": "Cleanliness Vice-Captain",
+      "name": "",
+      "image": ""
+    }
   ],
   "houses": [
-    { "id": "house-1", "name": "House 1", "captain": { "name": "", "image": "" }, "viceCaptain": { "name": "", "image": "" } },
-    { "id": "house-2", "name": "House 2", "captain": { "name": "", "image": "" }, "viceCaptain": { "name": "", "image": "" } },
-    { "id": "house-3", "name": "House 3", "captain": { "name": "", "image": "" }, "viceCaptain": { "name": "", "image": "" } },
-    { "id": "house-4", "name": "House 4", "captain": { "name": "", "image": "" }, "viceCaptain": { "name": "", "image": "" } }
+    {
+      "id": "house-1",
+      "name": "House 1",
+      "captain": {
+        "name": "",
+        "image": ""
+      },
+      "viceCaptain": {
+        "name": "",
+        "image": ""
+      }
+    },
+    {
+      "id": "house-2",
+      "name": "House 2",
+      "captain": {
+        "name": "",
+        "image": ""
+      },
+      "viceCaptain": {
+        "name": "",
+        "image": ""
+      }
+    },
+    {
+      "id": "house-3",
+      "name": "House 3",
+      "captain": {
+        "name": "",
+        "image": ""
+      },
+      "viceCaptain": {
+        "name": "",
+        "image": ""
+      }
+    },
+    {
+      "id": "house-4",
+      "name": "House 4",
+      "captain": {
+        "name": "",
+        "image": ""
+      },
+      "viceCaptain": {
+        "name": "",
+        "image": ""
+      }
+    }
   ]
 }
