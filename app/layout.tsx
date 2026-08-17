@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import "./globals.css";
 import "./animations.css";
 import "./premium-ui.css";
+import "./settings.css";
 import "./boot.css";
 import BootSplash from "../components/BootSplash";
 import MotionEnhancer from "../components/MotionEnhancer";
