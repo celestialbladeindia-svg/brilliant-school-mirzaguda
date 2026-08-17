@@ -1,9 +1,32 @@
-import { cookies } from "next/headers";
+import { cookies, headers } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
-import { createSession, isAuthConfigured, isAdministrator, SESSION_COOKIE, verifySession } from "../../lib/auth";
-async function login(formData: FormData) { "use server"; const username=String(formData.get("username")||""); const password=String(formData.get("password")||""); if(!isAdministrator(username,password)) redirect("/ADMINISTRATIVEHALL?error=1"); const jar=await cookies(); jar.set({name:SESSION_COOKIE,value:createSession(username),httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"strict",path:"/",maxAge:28800}); redirect("/ADMINISTRATIVEHALL"); }
-async function logout(){"use server";const jar=await cookies();jar.set({name:SESSION_COOKIE,value:"",httpOnly:true,secure:process.env.NODE_ENV==="production",sameSite:"strict",path:"/",maxAge:0});redirect("/ADMINISTRATIVEHALL");}
+import { createSession, isAuthConfigured, isAdministrator, SESSION_COOKIE, verifySession, loginAttemptAllowed, recordLoginFailure, clearLoginFailures } from "../../lib/auth";
+
+async function login(formData: FormData) {
+  "use server";
+  const username = String(formData.get("username") || "");
+  const password = String(formData.get("password") || "");
+  const requestHeaders = await headers();
+  const forwarded = requestHeaders.get("x-forwarded-for") || requestHeaders.get("x-real-ip") || "unknown";
+  const ip = forwarded.split(",")[0].trim().slice(0, 64) || "unknown";
+  const identity = `${ip}|${username.trim().slice(0, 128)}`;
+
+  if (!isAuthConfigured() || !loginAttemptAllowed(identity)) {
+    redirect("/ADMINISTRATIVEHALL?error=1");
+  }
+  if (!isAdministrator(username, password)) {
+    recordLoginFailure(identity);
+    redirect("/ADMINISTRATIVEHALL?error=1");
+  }
+  clearLoginFailures(identity);
+  const jar = await cookies();
+  jar.set({name: SESSION_COOKIE, value: createSession(username), httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict", path: "/", maxAge: 28800});
+  redirect("/ADMINISTRATIVEHALL");
+}
+
+async function logout() { "use server"; const jar = await cookies(); jar.set({name: SESSION_COOKIE, value: "", httpOnly: true, secure: process.env.NODE_ENV === "production", sameSite: "strict", path: "/", maxAge: 0}); redirect("/ADMINISTRATIVEHALL"); }
+
 const modules=[
 ["01","Honors & Leadership","Honors, portraits, captaincies and Houses.","/ADMINISTRATIVEHALL/honors","RECOGNITION"],
 ["02","Highest Honor Result","Record the final winner of the IRL school vote.","/ADMINISTRATIVEHALL/voting","RECOGNITION"],
