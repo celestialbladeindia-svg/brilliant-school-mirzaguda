@@ -4,6 +4,7 @@ import "./animations.css";
 import "./premium-ui.css";
 import BootSplash from "../components/BootSplash";
 import MotionEnhancer from "../components/MotionEnhancer";
+import InteractiveChrome from "../components/InteractiveChrome";
 
 export const metadata: Metadata = {
   title: "Brilliant School — Mirzaguda Branch",
@@ -17,6 +18,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body>
         <BootSplash />
         <MotionEnhancer />
+        <InteractiveChrome />
         {children}
       </body>
     </html>
