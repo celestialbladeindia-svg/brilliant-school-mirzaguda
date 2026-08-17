@@ -59,6 +59,11 @@
     {
       "label": "Sports",
       "image": "/Sports.jpg"
+    },
+    {
+      "label": "Dheeraj-TestStudent",
+      "image": "/Dheeraj-TestStudent.jpg",
+      "alt": "Dheeraj-TestStudent"
     }
   ],
   "houses": []
