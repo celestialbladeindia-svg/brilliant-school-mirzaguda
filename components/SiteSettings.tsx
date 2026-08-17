@@ -45,6 +45,14 @@ export default function SiteSettings() {
     for (const [key, value] of Object.entries(settings)) {
       if (typeof value === "boolean") root.classList.toggle(`settings-${key}`, value);
     }
+
+    const onPointerMove = (event: PointerEvent) => {
+      root.style.setProperty("--cursor-x", `${event.clientX}px`);
+      root.style.setProperty("--cursor-y", `${event.clientY}px`);
+      root.style.setProperty("--guide-y", `${event.clientY}px`);
+    };
+    document.addEventListener("pointermove", onPointerMove, { passive: true });
+
     const speak = (event: Event) => {
       if (!settings.narrator || !("speechSynthesis" in window)) return;
       const target = event.target as HTMLElement | null;
@@ -56,11 +64,15 @@ export default function SiteSettings() {
       window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
     };
     document.addEventListener("dblclick", speak);
-    return () => document.removeEventListener("dblclick", speak);
+    return () => {
+      document.removeEventListener("pointermove", onPointerMove);
+      document.removeEventListener("dblclick", speak);
+    };
   }, [settings]);
 
   const themeLabel = useMemo(() => settings.theme === "system" ? "System" : settings.theme === "light" ? "Light" : "Dark", [settings.theme]);
   const set = <K extends keyof Settings>(key: K, value: Settings[K]) => setSettings(prev => ({ ...prev, [key]: value }));
+  const reset = () => setSettings(defaults);
 
   return <>
     <button className="site-settings-trigger" aria-label="Open site settings" aria-expanded={open} onClick={() => setOpen(v => !v)}>
@@ -101,7 +113,8 @@ export default function SiteSettings() {
       <section className="settings-group"><span className="settings-group-title">Quick info</span>
         <div className="settings-info"><b>Theme</b><span>{themeLabel}</span></div>
         <div className="settings-info"><b>Animation profile</b><span>{settings.reduceMotion || settings.saver ? "Calm" : "Full"}</span></div>
-        <div className="settings-info"><b>Accessibility</b><span>{[settings.narrator,settings.largeText,settings.highContrast].filter(Boolean).length} enhancements on</span></div>
+        <div className="settings-info"><b>Accessibility</b><span>{[settings.narrator,settings.largeText,settings.highContrast,settings.focusMode].filter(Boolean).length} enhancements on</span></div>
+        <button className="settings-reset" onClick={reset}>Reset all settings</button>
       </section>
     </aside>
   </>;
