@@ -5,23 +5,66 @@
     "tagline": "Knowledge is Power",
     "curriculum": "SSC",
     "medium": "English Medium",
-    "languages": ["Hindi", "Telugu", "English"],
+    "languages": [
+      "Hindi",
+      "Telugu",
+      "English"
+    ],
     "phone": "+91 99483 14499",
     "email": "brilliantschoolm@gmail.com",
     "address": "2-88, Mirzaguda X Road, Mirzaguda (V), Janawada, Shankarpally (M), RR District, Telangana — 500075"
   },
   "socials": [
-    {"label":"Instagram","handle":"@brilliant_school_mirzaguda","href":"https://www.instagram.com/brilliant_school_mirzaguda/"},
-    {"label":"Facebook","handle":"Brilliant School Mirzaguda","href":"https://www.facebook.com/"},
-    {"label":"YouTube","handle":"@brilliantschoolmz","href":"https://www.youtube.com/@brilliantschoolmz"}
+    {
+      "label": "Instagram",
+      "handle": "@brilliant_school_mirzaguda",
+      "href": "https://www.instagram.com/brilliant_school_mirzaguda/"
+    },
+    {
+      "label": "Facebook",
+      "handle": "Brilliant School Mirzaguda",
+      "href": "https://www.facebook.com/"
+    },
+    {
+      "label": "YouTube",
+      "handle": "@brilliantschoolmz",
+      "href": "https://www.youtube.com/@brilliantschoolmz"
+    }
   ],
-  "activities": ["Sports","Cultural Events","Competitions","Celebrations","Field Trips","Houses"],
+  "activities": [
+    "Sports",
+    "Cultural Events",
+    "Competitions",
+    "Celebrations",
+    "Field Trips",
+    "Houses"
+  ],
   "gallery": [
-    {"label":"Campus","image":"/Campus.jpg"},
-    {"label":"Celebrations","image":"/BlueDayCelebration.jpg"},
-    {"label":"Activities","image":"/ActivitiesKarate.jpg"},
-    {"label":"Cultural","image":"/BonaluCultural.jpg"},
-    {"label":"Sports","image":"/Sports.jpg"}
+    {
+      "label": "Campus",
+      "image": "/Campus.jpg"
+    },
+    {
+      "label": "Celebrations",
+      "image": "/BlueDayCelebration.jpg"
+    },
+    {
+      "label": "Activities",
+      "image": "/ActivitiesKarate.jpg"
+    },
+    {
+      "label": "Cultural",
+      "image": "/BonaluCultural.jpg"
+    },
+    {
+      "label": "Sports",
+      "image": "/Sports.jpg"
+    },
+    {
+      "label": "Dheeraj-TestStudent",
+      "image": "https://photos.app.goo.gl/zGPF5iawpXbCyZqN6",
+      "alt": "Dheeraj-TestStudent"
+    }
   ],
   "houses": []
 }
