@@ -1,6 +1,5 @@
 import Link from "next/link";
 import SmoothScroll from "../components/SmoothScroll";
-import SiteSettings from "../components/SiteSettings";
 import { readSiteRegistry } from "../lib/content-store";
 import { getPublishedEvents } from "../lib/events";
 import "./home.css";
@@ -9,7 +8,7 @@ export default function Home() {
   const site = readSiteRegistry();
   const events = getPublishedEvents().slice(0, 3);
   const gallery = site.gallery.slice(0, 6);
-  return <main className="home"><SmoothScroll /><SiteSettings />
+  return <main className="home"><SmoothScroll />
     <div className="topbar"><div><span>{site.school.curriculum} Curriculum</span><i/> <span>{site.school.medium}</span><i/> <span>{site.school.branch}</span><a href={`tel:${site.school.phone.replace(/\s/g, "")}`}>{site.school.phone} →</a></div></div>
     <header className="nav"><Link href="#home" className="brand"><img src="/photo.jpg" alt={site.school.name}/><span><b>{site.school.name.toUpperCase()}</b><small>· {site.school.branch.toUpperCase()}</small></span></Link><nav><a href="#about">About</a><a href="#facilities">Facilities</a><a href="#activities">Activities</a><a href="#honors">Honors</a><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav></header>
     <section id="home" className="hero"><div className="hero-copy"><small>BRILLIANT SCHOOL · {site.school.branch.toUpperCase()}</small><h1>Where curiosity<br/><em>becomes confidence.</em></h1><p>Learning with purpose. Growing with character. Building a brighter future — one student at a time.</p><div className="actions"><Link href="/honors" className="gold">Explore honors ↗</Link><a href="#about">Discover our school ↓</a></div><div className="proof"><b>{site.school.curriculum}<small>Curriculum</small></b><b>{site.school.languages.length}<small>Languages</small></b><b>∞<small>Possibilities</small></b></div></div><div className="hero-image"><img src="/Campus-MainDisplay.jpg" alt={`${site.school.name} campus`}/><div><b>Our campus</b><small>{site.school.name} · {site.school.branch}</small></div></div></section>
