@@ -19,7 +19,7 @@ export default function BootSplash() {
       <div className="boot-orbit orbit-two" aria-hidden="true" />
       <div className="boot-core">
         <div className="boot-logo-wrap">
-          <img src="/logo.svg" alt="" className="boot-logo" />
+          <img src="/Logo-NoBG.png" alt="" className="boot-logo" />
           <span className="boot-ring ring-a" />
           <span className="boot-ring ring-b" />
         </div>
