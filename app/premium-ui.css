@@ -1,0 +1,28 @@
+/* Premium visual system: depth, scroll reveals, cursor-friendly states, and polished surfaces. */
+html{--ease-premium:cubic-bezier(.16,1,.3,1)}
+body{background:radial-gradient(circle at 10% 0%,rgba(22,114,201,.035),transparent 30%),var(--cream)}
+.navbar{transition:background .35s var(--ease-premium),box-shadow .35s ease,border-color .35s ease}.navbar:hover{background:rgba(255,255,255,.97);box-shadow:0 14px 40px rgba(7,26,53,.07)}
+.navbar nav a{position:relative;padding:8px 0;transition:color .25s ease,transform .25s var(--ease-premium)}.navbar nav a:after{content:"";position:absolute;left:0;right:100%;bottom:0;height:2px;background:linear-gradient(90deg,var(--blue2),var(--gold));transition:right .35s var(--ease-premium);border-radius:999px}.navbar nav a:hover{transform:translateY(-2px)}.navbar nav a:hover:after{right:0}
+.hero{background-image:radial-gradient(circle at 72% 20%,rgba(255,255,255,.08),transparent 28%),linear-gradient(135deg,#061a34 0%,#0a2c55 54%,#0d4f91 100%)}
+.hero-copy>p{letter-spacing:.005em}.hero-actions .button{position:relative;overflow:hidden}.hero-actions .button:before{content:"";position:absolute;inset:-120% 55% auto -55%;height:240%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.4),transparent);transform:translateX(-30%) rotate(18deg);transition:transform .7s var(--ease-premium);pointer-events:none}.hero-actions .button:hover:before{transform:translateX(110%) rotate(18deg)}
+.floating-badge{backdrop-filter:blur(14px)}
+.section{isolation:isolate}.section:after{content:"";position:absolute;inset:0;pointer-events:none;opacity:.32;background-image:linear-gradient(rgba(16,32,57,.03) 1px,transparent 1px),linear-gradient(90deg,rgba(16,32,57,.03) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,transparent,black 18%,black 82%,transparent)}
+.section > .container{position:relative;z-index:1}
+.facility-card,.achievement-stack article,.event-placeholder,.contact-card,.social-card,.honors-home-card{border-radius:18px}.facility-card,.achievement-stack article,.event-placeholder,.social-card,.honors-home-card{background:linear-gradient(180deg,rgba(255,255,255,.98),rgba(250,252,253,.98))}
+.facility-card:hover,.achievement-stack article:hover,.event-placeholder:hover,.social-card:hover,.honors-home-card:hover{border-color:rgba(22,114,201,.3)}
+.honors-home-card{display:flex;align-items:center;justify-content:space-between;gap:28px;padding:30px;border:1px solid var(--line);min-height:190px;position:relative;overflow:hidden;transition:transform .5s var(--ease-premium),box-shadow .5s ease,border-color .35s ease}.honors-home-card:before{content:"";position:absolute;inset:auto -15% -75% 30%;height:260px;background:radial-gradient(circle,rgba(242,189,63,.2),transparent 65%);transform:rotate(-8deg);transition:transform .7s var(--ease-premium)}.honors-home-card:hover{transform:translateY(-8px);box-shadow:0 26px 55px rgba(7,26,53,.12)}.honors-home-card:hover:before{transform:rotate(3deg) scale(1.15)}.honors-badge{display:inline-flex;padding:6px 10px;border-radius:999px;background:#eef6fd;color:var(--blue);font:800 8px Manrope;letter-spacing:.14em}.honors-home-card h3{font:800 clamp(25px,3vw,34px)/1.05 Manrope;letter-spacing:-.045em;margin:16px 0 8px}.honors-home-card p{color:var(--muted);font-size:13px;line-height:1.65;max-width:720px}.honors-home-arrow{width:54px;height:54px;flex:none;border-radius:50%;display:grid;place-items:center;background:var(--navy);color:#fff;font-size:20px;transition:transform .4s var(--ease-premium),background .3s ease}.honors-home-card:hover .honors-home-arrow{transform:rotate(-30deg) scale(1.08);background:var(--blue2)}
+.gallery-card{border-radius:12px}.gallery-card:after{content:"";position:absolute;inset:0;border:1px solid rgba(255,255,255,.16);border-radius:inherit;pointer-events:none;z-index:4}
+.contact-links a{transition:transform .3s var(--ease-premium),color .3s ease}.contact-links a:hover{transform:translateY(-2px)}
+
+html.motion-ready .reveal-on-scroll{opacity:0;transform:translateY(46px) scale(.985);filter:blur(4px);transition:opacity .8s var(--ease-premium),transform .9s var(--ease-premium),filter .8s ease;transition-delay:var(--reveal-delay,0ms)}
+html.motion-ready .reveal-on-scroll.reveal-visible{opacity:1;transform:none;filter:none}
+html.motion-ready .facility-card.reveal-on-scroll{transform:translateY(55px) rotateX(3deg)}
+html.motion-ready .facility-card.reveal-on-scroll.reveal-visible{transform:none}
+html.motion-ready .gallery-card.reveal-on-scroll{transform:translateY(45px) scale(.96)}
+html.motion-ready .gallery-card.reveal-on-scroll.reveal-visible{transform:none}
+
+@keyframes premium-border{0%,100%{filter:drop-shadow(0 0 0 rgba(22,114,201,0))}50%{filter:drop-shadow(0 0 18px rgba(22,114,201,.12))}}
+.hero-art,.honors-home-card{animation:premium-border 5s ease-in-out infinite}
+
+@media(max-width:700px){.honors-home-card{display:block}.honors-home-arrow{margin-top:18px}.section:after{background-size:26px 26px}.hero-actions{flex-wrap:wrap}}
+@media(prefers-reduced-motion:reduce){html.motion-ready .reveal-on-scroll{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}.hero-art,.honors-home-card{animation:none!important}.navbar nav a:after{transition:none!important}}
