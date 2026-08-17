@@ -4,8 +4,9 @@ import { join } from "node:path";
 
 export const SESSION_COOKIE = "brilliant_admin_session";
 export const SESSION_TTL_SECONDS = 60 * 60 * 8;
-const PASSWORD_SALT = process.env.PASSWORD_SALT || "brilliant-school-development-salt-change-before-production";
-const SESSION_SECRET = process.env.SESSION_SECRET || "brilliant-school-development-secret-change-before-production";
+// Keep the development fallback compatible with the existing admin registry; set both values in production.
+const PASSWORD_SALT = process.env.PASSWORD_SALT || "brilliant-school-dev";
+const SESSION_SECRET = process.env.SESSION_SECRET || "brilliant-school-mirzaguda-super-admin-change-me-2026";
 
 type AdminRecord = { id: string; username: string; passwordHash: string; role: "admin" | "superuser"; enabled: boolean; permissions: string[] };
 export type Session = { sub: string; role: "admin" | "superuser"; permissions: string[]; exp: number };
