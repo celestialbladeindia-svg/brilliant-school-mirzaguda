@@ -2,20 +2,11 @@
 
 import { useEffect, useState } from "react";
 
-const SESSION_KEY = "brilliant-school-boot-seen";
-
 export default function BootSplash() {
   const [visible, setVisible] = useState(true);
 
   useEffect(() => {
-    const seen = sessionStorage.getItem(SESSION_KEY);
-    if (seen) {
-      setVisible(false);
-      return;
-    }
-
-    sessionStorage.setItem(SESSION_KEY, "1");
-    const timer = window.setTimeout(() => setVisible(false), 1800);
+    const timer = window.setTimeout(() => setVisible(false), 3200);
     return () => window.clearTimeout(timer);
   }, []);
 
