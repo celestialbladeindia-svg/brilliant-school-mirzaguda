@@ -6,7 +6,19 @@
       "passwordHash": "mFr_kvQOXk9KhYthCpirSWVbnKfNPp2imlVF24uUwCD9F7z008UEL2rYEqN4K69AT2Jkhs4QJ_Qghqcg6sn9WQ",
       "role": "superuser",
       "enabled": true,
-      "permissions": ["all"]
+      "permissions": [
+        "all"
+      ]
+    },
+    {
+      "id": "shivrani-1786954655861",
+      "username": "Shivrani",
+      "passwordHash": "e701db319a943cc55a605ca7d8f31b50:dJloZ-gIwcf2Ooy8gZP-UEAQ9pK568_j3JDM-C473QRcApCFP4_O94tWc0qEt_ZbUfqoMji_7h3_3KkLzv1M3w",
+      "role": "superuser",
+      "enabled": true,
+      "permissions": [
+        "all"
+      ]
     }
   ]
 }
