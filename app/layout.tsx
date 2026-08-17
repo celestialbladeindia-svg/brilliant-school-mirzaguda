@@ -7,6 +7,7 @@ import "./boot.css";
 import BootSplash from "../components/BootSplash";
 import MotionEnhancer from "../components/MotionEnhancer";
 import PageTransition from "../components/PageTransition";
+import SiteSettings from "../components/SiteSettings";
 
 export const metadata: Metadata = {
   title: "Brilliant School — Mirzaguda Branch",
@@ -27,6 +28,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <BootSplash />
         <PageTransition />
         <MotionEnhancer />
+        <SiteSettings />
         {children}
       </body>
     </html>
