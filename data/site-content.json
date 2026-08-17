@@ -41,6 +41,10 @@
   ],
   "gallery": [
     {
+      "label": "Campus",
+      "image": "/Campus.jpg"
+    },
+    {
       "label": "Celebrations",
       "image": "/BlueDayCelebration.jpg"
     },
