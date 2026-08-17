@@ -4,8 +4,8 @@ import { join } from "node:path";
 
 export const SESSION_COOKIE = "brilliant_admin_session";
 export const SESSION_TTL_SECONDS = 60 * 60 * 8;
-export const PASSWORD_SALT = "brilliant-school-dev";
-const SESSION_SECRET = process.env.SESSION_SECRET || "brilliant-school-mirzaguda-super-admin-change-me-2026";
+const PASSWORD_SALT = process.env.PASSWORD_SALT || "brilliant-school-development-salt-change-before-production";
+const SESSION_SECRET = process.env.SESSION_SECRET || "brilliant-school-development-secret-change-before-production";
 
 type AdminRecord = { id: string; username: string; passwordHash: string; role: "admin" | "superuser"; enabled: boolean; permissions: string[] };
 export type Session = { sub: string; role: "admin" | "superuser"; permissions: string[]; exp: number };
@@ -21,5 +21,5 @@ export function findAdmin(username:string,password:string):AdminRecord|null{cons
 export function isSuperuser(username:string,password:string){return findAdmin(username,password)?.role==="superuser";}
 export function isAdministrator(username:string,password:string){return Boolean(findAdmin(username,password));}
 export function createSession(username:string){const admin=readAdmins().find(a=>a.enabled&&a.username===username.trim());if(!admin)throw new Error("Administrator account is not enabled");return signed({sub:admin.username,role:admin.role,permissions:admin.permissions,exp:Math.floor(Date.now()/1000)+SESSION_TTL_SECONDS} satisfies Session);}
-export function verifySession(token?:string){const session=verifySigned<Session>(token);if(!session||!["admin","superuser"].includes(session.role)||session.exp<Math.floor(Date.now()/1000))return null;return session;}
+export function verifySession(token?:string){const session=verifySigned<Session>(token);if(!session||session.exp<Math.floor(Date.now()/1000))return null;const current=readAdmins().find(a=>a.username===session.sub&&a.enabled);if(!current)return null;return {sub:current.username,role:current.role,permissions:current.permissions,exp:session.exp} satisfies Session;}
 export function can(session:Session|null,permission:string){return Boolean(session&&(session.role==="superuser"||session.permissions.includes("all")||session.permissions.includes(permission)));}
