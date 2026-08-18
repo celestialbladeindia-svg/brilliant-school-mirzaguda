@@ -65,6 +65,12 @@ export default function SiteSettings() {
   }, []);
 
   useEffect(() => {
+    const openFromFinder = () => setOpen(true);
+    window.addEventListener("brilliant:open-settings", openFromFinder);
+    return () => window.removeEventListener("brilliant:open-settings", openFromFinder);
+  }, []);
+
+  useEffect(() => {
     localStorage.setItem("brilliant-site-settings", JSON.stringify(settings));
     const root = document.documentElement;
     root.dataset.theme = settings.theme;
