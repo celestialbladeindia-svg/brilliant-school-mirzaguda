@@ -3,7 +3,6 @@
 import { useEffect, useMemo, useState } from "react";
 
 type Result = { title: string; detail: string; href?: string; kind: string };
-
 type Theme = "brilliant" | "ios" | "harmony" | "oneui" | "material" | "fluent" | "macos" | "pixel" | "cyber";
 
 const routes: Result[] = [
@@ -58,7 +57,7 @@ export default function SiteFinder() {
         const href = (node as HTMLAnchorElement).href || undefined;
         return title ? { title, detail: href ? new URL(href, window.location.href).pathname : "On this page", href, kind: "On page" } : null;
       })
-      .filter(Boolean) as Result[];
+      .filter((item): item is Result => Boolean(item) && !item.href?.toLowerCase().startsWith("/administrativehall"));
     const all = [...routes, ...pageItems];
     const seen = new Set<string>();
     setResults(all.filter((item) => {
