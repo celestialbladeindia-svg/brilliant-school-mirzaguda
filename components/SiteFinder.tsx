@@ -53,13 +53,12 @@ export default function SiteFinder() {
       setResults(routes);
       return;
     }
-    const pageItems = Array.from(document.querySelectorAll("h1,h2,h3,a,button"))
-      .map((node) => {
-        const title = (node.textContent || node.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim();
-        const href = (node as HTMLAnchorElement).href || undefined;
-        return title ? { title, detail: href ? new URL(href, window.location.href).pathname : "On this page", href, kind: "On page" } : null;
-      })
-      .filter((item): item is Result => Boolean(item) && !item.href?.toLowerCase().startsWith("/administrativehall"));
+    const pageItems: Result[] = Array.from(document.querySelectorAll("h1,h2,h3,a,button")).flatMap((node) => {
+      const title = (node.textContent || node.getAttribute("aria-label") || "").replace(/\s+/g, " ").trim();
+      const href = (node as HTMLAnchorElement).href || undefined;
+      if (!title || href?.toLowerCase().startsWith("/administrativehall")) return [];
+      return [{ title, detail: href ? new URL(href, window.location.href).pathname : "On this page", href, kind: "On page" }];
+    });
     const all = [...routes, ...pageItems];
     const seen = new Set<string>();
     setResults(all.filter((item) => {
