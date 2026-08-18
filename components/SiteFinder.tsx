@@ -4,6 +4,8 @@ import { useEffect, useMemo, useState } from "react";
 
 type Result = { title: string; detail: string; href?: string; kind: string };
 
+type Theme = "brilliant" | "ios" | "harmony" | "oneui" | "material" | "fluent" | "macos" | "pixel" | "cyber";
+
 const routes: Result[] = [
   { title: "Home", detail: "Brilliant School homepage", href: "/", kind: "Page" },
   { title: "Honors & Leadership", detail: "Awards, captains and house leadership", href: "/honors", kind: "Page" },
@@ -12,10 +14,25 @@ const routes: Result[] = [
   { title: "Administrative Hall", detail: "School content management", href: "/ADMINISTRATIVEHALL", kind: "Admin" },
 ];
 
+const themeNames: Record<Theme, string> = {
+  brilliant: "Brilliant Classic", ios: "iOS", harmony: "HarmonyOS", oneui: "One UI",
+  material: "Material You", fluent: "Fluent", macos: "macOS", pixel: "Pixel", cyber: "Cyber",
+};
+
 export default function SiteFinder() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [results, setResults] = useState<Result[]>(routes);
+  const [theme, setTheme] = useState<Theme>("brilliant");
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const sync = () => setTheme((root.dataset.themeLab as Theme) || "brilliant");
+    sync();
+    const observer = new MutationObserver(sync);
+    observer.observe(root, { attributes: true, attributeFilter: ["data-theme-lab"] });
+    return () => observer.disconnect();
+  }, []);
 
   useEffect(() => {
     const key = (event: KeyboardEvent) => {
@@ -58,13 +75,26 @@ export default function SiteFinder() {
     setQuery("");
   };
 
+  const openSettings = () => {
+    window.dispatchEvent(new CustomEvent("brilliant:open-settings"));
+    close();
+  };
+
+  const themeLabel = useMemo(() => themeNames[theme], [theme]);
+  const searchPlaceholder = theme === "cyber" ? ">_ search school system..." : theme === "oneui" ? "Search school" : theme === "ios" ? "Search" : `Search ${themeLabel}`;
+
   return <>
-    <button className="site-finder-trigger" aria-label="Search the site" onClick={() => setOpen(true)}>
-      <span>⌕</span><b>Search</b><kbd>⌘ K</kbd>
-    </button>
+    <div className="finder-utility" data-finder-theme={theme}>
+      <button className="site-finder-trigger" aria-label="Search the site" onClick={() => setOpen(true)}>
+        <span className="finder-trigger-icon">⌕</span><b>Search</b><kbd>⌘ K</kbd>
+      </button>
+      <button className="finder-settings-trigger" aria-label={`Open ${themeLabel} settings`} onClick={openSettings}>
+        <span className="finder-settings-icon">{theme === "oneui" ? "•••" : theme === "cyber" ? "[=]" : "⚙"}</span>
+      </button>
+    </div>
     {open && <div className="finder-backdrop" onClick={close} />}
-    {open && <section className="site-finder" role="dialog" aria-modal="true" aria-label="Site Finder">
-      <div className="finder-search-row"><span className="finder-icon">⌕</span><input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder="Search pages, sections, events..." /><button onClick={close} aria-label="Close search">Esc</button></div>
+    {open && <section className="site-finder" data-finder-theme={theme} role="dialog" aria-modal="true" aria-label="Site Finder">
+      <div className="finder-search-row"><span className="finder-icon">⌕</span><input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={searchPlaceholder} /><button onClick={close} aria-label="Close search">Esc</button></div>
       <div className="finder-results">
         {results.length ? results.map((result, index) => <a key={`${result.title}-${result.href || index}`} className="finder-result" href={result.href || "#"} onClick={close}>
           <span className="finder-result-icon">{result.kind === "Page" ? "↗" : result.kind === "Admin" ? "⚙" : "•"}</span>
