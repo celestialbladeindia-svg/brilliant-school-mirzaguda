@@ -11,7 +11,6 @@ const routes: Result[] = [
   { title: "Honors & Leadership", detail: "Awards, captains and house leadership", href: "/honors", kind: "Page" },
   { title: "Highest Honor", detail: "School-wide highest recognition", href: "/highest-honor", kind: "Page" },
   { title: "Events", detail: "School events and dates", href: "/events", kind: "Page" },
-  { title: "Administrative Hall", detail: "School content management", href: "/ADMINISTRATIVEHALL", kind: "Admin" },
 ];
 
 const themeNames: Record<Theme, string> = {
@@ -97,7 +96,7 @@ export default function SiteFinder() {
       <div className="finder-search-row"><span className="finder-icon">⌕</span><input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={searchPlaceholder} /><button onClick={close} aria-label="Close search">Esc</button></div>
       <div className="finder-results">
         {results.length ? results.map((result, index) => <a key={`${result.title}-${result.href || index}`} className="finder-result" href={result.href || "#"} onClick={close}>
-          <span className="finder-result-icon">{result.kind === "Page" ? "↗" : result.kind === "Admin" ? "⚙" : "•"}</span>
+          <span className="finder-result-icon">{result.kind === "Page" ? "↗" : "•"}</span>
           <span><b>{result.title}</b><small>{result.detail}</small></span><i>›</i>
         </a>) : <div className="finder-empty"><strong>No results</strong><span>Try another word or search a section name.</span></div>}
       </div>
