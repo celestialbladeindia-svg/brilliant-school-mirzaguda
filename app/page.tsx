@@ -7,7 +7,7 @@ import "./home.css";
 export default function Home() {
   const site = readSiteRegistry();
   const events = getPublishedEvents().slice(0, 3);
-  const gallery = site.gallery.slice(0, 6);
+  const gallery = site.gallery.filter((item) => item.label.toLowerCase() !== "campus").slice(0, 6);
   return <main className="home"><SmoothScroll />
     <div className="topbar"><div><span>{site.school.curriculum} Curriculum</span><i/> <span>{site.school.medium}</span><i/> <span>{site.school.branch}</span><a href={`tel:${site.school.phone.replace(/\s/g, "")}`}>{site.school.phone} →</a></div></div>
     <header className="nav"><Link href="#home" className="brand"><img src="/photo.jpg" alt={site.school.name}/><span><b>{site.school.name.toUpperCase()}</b><small>· {site.school.branch.toUpperCase()}</small></span></Link><nav><a href="#about">About</a><a href="#facilities">Facilities</a><a href="#activities">Activities</a><a href="#honors">Honors</a><a href="#events">Events</a><a href="#gallery">Gallery</a><a href="#contact">Contact</a></nav></header>
