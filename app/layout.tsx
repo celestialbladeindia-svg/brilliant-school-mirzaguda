@@ -3,6 +3,7 @@ import "./globals.css";
 import "./animations.css";
 import "./premium-ui.css";
 import "./settings.css";
+import "./theme-lab.css";
 import "./finder.css";
 import "./scroll-motion.css";
 import "./boot.css";
