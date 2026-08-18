@@ -3,12 +3,14 @@ import "./globals.css";
 import "./animations.css";
 import "./premium-ui.css";
 import "./settings.css";
+import "./finder.css";
 import "./scroll-motion.css";
 import "./boot.css";
 import BootSplash from "../components/BootSplash";
 import MotionEnhancer from "../components/MotionEnhancer";
 import PageTransition from "../components/PageTransition";
 import SiteSettings from "../components/SiteSettings";
+import SiteFinder from "../components/SiteFinder";
 
 export const metadata: Metadata = {
   title: "Brilliant School — Mirzaguda Branch",
@@ -29,6 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <BootSplash />
         <PageTransition />
         <MotionEnhancer />
+        <SiteFinder />
         <SiteSettings />
         {children}
       </body>
