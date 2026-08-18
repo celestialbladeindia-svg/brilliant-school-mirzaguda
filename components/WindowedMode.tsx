@@ -21,7 +21,16 @@ export default function WindowedMode() {
   const [enabled, setEnabled] = useState(false);
   const [windows, setWindows] = useState<WindowItem[]>([]);
   const [top, setTop] = useState(10);
+  const [isDesktop, setIsDesktop] = useState(false);
   const counter = useRef(0);
+
+  useEffect(() => {
+    const media = window.matchMedia("(min-width: 900px) and (pointer:fine)");
+    const sync = () => setIsDesktop(media.matches);
+    sync();
+    media.addEventListener("change", sync);
+    return () => media.removeEventListener("change", sync);
+  }, []);
 
   useEffect(() => {
     const open = (event: Event) => {
@@ -66,7 +75,7 @@ export default function WindowedMode() {
     setWindows((items) => items.map((item) => item.id === id ? { ...item, maximized: !item.maximized, minimized: false, z: top + 1 } : item));
   };
 
-  if (!desktopOnly()) return null;
+  if (!isDesktop) return null;
 
   return <>
     {enabled && windows.length > 0 && <div className="windowed-desktop-layer" aria-label="Windowed mode">
