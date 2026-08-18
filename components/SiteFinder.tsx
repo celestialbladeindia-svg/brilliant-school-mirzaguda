@@ -17,6 +17,8 @@ const themeNames: Record<Theme, string> = {
   material: "Material You", fluent: "Fluent", macos: "macOS", pixel: "Pixel", cyber: "Cyber",
 };
 
+const isDesktopWindowMode = () => window.matchMedia("(min-width: 900px) and (pointer:fine)").matches;
+
 export default function SiteFinder() {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -78,6 +80,19 @@ export default function SiteFinder() {
     close();
   };
 
+  const openResult = (event: React.MouseEvent<HTMLAnchorElement>, result: Result) => {
+    if (!result.href || result.href.startsWith("#")) return;
+    if (result.href.toLowerCase().startsWith("/administrativehall")) return;
+    if (!isDesktopWindowMode()) return;
+    const url = new URL(result.href, window.location.href);
+    if (url.origin !== window.location.origin) return;
+    event.preventDefault();
+    window.dispatchEvent(new CustomEvent("brilliant:open-window", {
+      detail: { href: `${url.pathname}${url.search}${url.hash}`, title: result.title },
+    }));
+    close();
+  };
+
   const themeLabel = useMemo(() => themeNames[theme], [theme]);
   const searchPlaceholder = theme === "cyber" ? ">_ search school system..." : theme === "oneui" ? "Search school" : theme === "ios" ? "Search" : `Search ${themeLabel}`;
 
@@ -94,12 +109,12 @@ export default function SiteFinder() {
     {open && <section className="site-finder" data-finder-theme={theme} role="dialog" aria-modal="true" aria-label="Site Finder">
       <div className="finder-search-row"><span className="finder-icon">⌕</span><input autoFocus value={query} onChange={(e) => setQuery(e.target.value)} placeholder={searchPlaceholder} /><button onClick={close} aria-label="Close search">Esc</button></div>
       <div className="finder-results">
-        {results.length ? results.map((result, index) => <a key={`${result.title}-${result.href || index}`} className="finder-result" href={result.href || "#"} onClick={close}>
+        {results.length ? results.map((result, index) => <a key={`${result.title}-${result.href || index}`} className="finder-result" href={result.href || "#"} onClick={(event) => openResult(event, result)}>
           <span className="finder-result-icon">{result.kind === "Page" ? "↗" : "•"}</span>
           <span><b>{result.title}</b><small>{result.detail}</small></span><i>›</i>
         </a>) : <div className="finder-empty"><strong>No results</strong><span>Try another word or search a section name.</span></div>}
       </div>
-      <footer className="finder-footer"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span></footer>
+      <footer className="finder-footer"><span><kbd>↑</kbd><kbd>↓</kbd> navigate</span><span><kbd>↵</kbd> open</span><span><kbd>Esc</kbd> close</span><span>Desktop: windowed</span></footer>
     </section>}
   </>;
 }
