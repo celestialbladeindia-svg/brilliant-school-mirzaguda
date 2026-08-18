@@ -8,49 +8,49 @@
   "qualifyingHonors": [
     {
       "title": "Best Student Overall",
-      "winner": "",
+      "winner": "Student A",
       "image": "",
       "className": "",
       "rollNumber": ""
     },
     {
       "title": "Best Student — Academics",
-      "winner": "",
+      "winner": "Student B",
       "image": "",
       "className": "",
       "rollNumber": ""
     },
     {
       "title": "Best Student — Sports",
-      "winner": "",
+      "winner": "Student C",
       "image": "",
       "className": "",
       "rollNumber": ""
     },
     {
       "title": "Best Student — Cultural & Activities",
-      "winner": "",
+      "winner": "Student D",
       "image": "",
       "className": "",
       "rollNumber": ""
     },
     {
       "title": "Best Captain",
-      "winner": "",
+      "winner": "Student E",
       "image": "",
       "className": "",
       "rollNumber": ""
     },
     {
       "title": "Special Recognition",
-      "winner": "",
+      "winner": "Student F",
       "image": "",
       "className": "",
       "rollNumber": ""
     }
   ],
   "bestHouse": {
-    "winner": "",
+    "winner": "House A",
     "image": ""
   },
   "captainRoles": [
