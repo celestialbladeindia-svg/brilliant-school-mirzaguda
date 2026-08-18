@@ -28,10 +28,13 @@ export default function UiScaleControl() {
     document.documentElement.style.setProperty("--ui-scale", String(next / 100));
   };
 
+  const jumpTo = (selector: string) => document.querySelector(selector)?.scrollIntoView({ behavior: "smooth", block: "start" });
+
   if (!settingsOpen) return null;
 
   return (
-    <div className="ui-scale-control" aria-label="Interface size">
+    <div className="ui-scale-control" aria-label="Site control center">
+      <div className="ui-control-center"><b>Control center</b><div><button type="button" onClick={() => jumpTo(".theme-lab-section")}>Themes</button><button type="button" onClick={() => jumpTo(".settings-group:nth-of-type(3)")}>Accessibility</button><a href="mailto:brilliantschoolm@gmail.com?subject=Brilliant%20School%20website%20feedback">Feedback</a></div></div>
       <div className="ui-scale-heading"><div><b>Interface size</b><small>Scale the entire site UI.</small></div><strong>{scale}%</strong></div>
       <div className="ui-scale-row">
         <button type="button" onClick={() => update(scale - 5)} aria-label="Decrease interface size">A−</button>
