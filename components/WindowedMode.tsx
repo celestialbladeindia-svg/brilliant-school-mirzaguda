@@ -58,7 +58,7 @@ export default function WindowedMode() {
 
   const close = (id: number) => {
     setWindows((items) => items.filter((item) => item.id !== id));
-    setEnabled((items) => items.length > 1);
+    setEnabled(windows.length > 1);
   };
 
   const toggleMax = (id: number) => {
