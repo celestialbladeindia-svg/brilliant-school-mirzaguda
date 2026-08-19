@@ -99,16 +99,35 @@ export default function SiteSettings() {
       window.speechSynthesis.speak(new SpeechSynthesisUtterance(text));
     };
     document.addEventListener("dblclick", speak);
+
+    const feedback = (event: PointerEvent) => {
+      if (!settings.feedbacker) return;
+      const target = event.target as HTMLElement | null;
+      if (!target?.closest("button,a,[role='button'],input,select,textarea")) return;
+      root.classList.remove("settings-feedback-pulse");
+      void root.offsetWidth;
+      root.classList.add("settings-feedback-pulse");
+      window.setTimeout(() => root.classList.remove("settings-feedback-pulse"), 160);
+      if ("vibrate" in navigator && settings.feedbacker && !settings.saver) {
+        try { navigator.vibrate(8); } catch {}
+      }
+    };
+    document.addEventListener("pointerdown", feedback, { passive: true });
+
     return () => {
       document.removeEventListener("pointermove", onPointerMove);
       document.removeEventListener("dblclick", speak);
+      document.removeEventListener("pointerdown", feedback);
     };
   }, [settings, isDesktop]);
 
   const themeLabel = useMemo(() => settings.theme === "system" ? "System" : settings.theme === "light" ? "Light" : "Dark", [settings.theme]);
   const availableThemes = isDesktop ? desktopThemes : mobileThemes;
   const set = <K extends keyof Settings>(key: K, value: Settings[K]) => setSettings(prev => ({ ...prev, [key]: value }));
-  const reset = () => setSettings(defaults);
+  const reset = () => {
+    if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    setSettings(defaults);
+  };
   const selectTheme = (theme: Theme) => set("themeLab", theme);
 
   useEffect(() => {
@@ -117,6 +136,41 @@ export default function SiteSettings() {
   }, [isDesktop]);
 
   return <>
+    <style jsx global>{`
+      html.settings-highContrast { --ink:#050505; --muted:#26313d; --line:#5a6570; --cream:#fff; }
+      html.settings-highContrast body { text-shadow:none !important; }
+      html.settings-highContrast a, html.settings-highContrast button { outline-color:#000; }
+      html.settings-highContrast *:focus-visible { outline:3px solid #000 !important; outline-offset:3px !important; }
+      html.settings-grayscale body { filter:grayscale(1); }
+      html.settings-invert body { filter:invert(1) hue-rotate(180deg); }
+      html.settings-invert body img, html.settings-invert body video { filter:invert(1) hue-rotate(180deg); }
+      html.settings-warmTint body:after { content:""; position:fixed; inset:0; pointer-events:none; z-index:2147483000; background:rgba(255,194,112,.10); mix-blend-mode:multiply; }
+      html.settings-highlightLinks a:not(.site-settings-trigger) { text-decoration:underline !important; text-decoration-thickness:2px !important; text-underline-offset:4px !important; }
+      html.settings-largeText body { font-size:18px; }
+      html.settings-largeText h1 { font-size:clamp(52px,6.2vw,86px) !important; }
+      html.settings-largeText h2 { font-size:clamp(40px,4.8vw,64px) !important; }
+      html.settings-largeText p, html.settings-largeText li { font-size:1.08em; }
+      html.settings-widerText .container, html.settings-widerText .section-head, html.settings-widerText .hero-copy>p { max-width:1400px; }
+      html.settings-widerText .about-copy p, html.settings-widerText .activity-copy>p:not(.section-kicker), html.settings-widerText .contact-intro { max-width:760px; }
+      html.settings-focusMode body:before { content:""; position:fixed; inset:0; pointer-events:none; z-index:2147482990; background:rgba(7,26,53,.08); }
+      html.settings-focusMode .hero-glow, html.settings-focusMode .floating-badge, html.settings-focusMode .hero:after, html.settings-focusMode .achievement-feature:before { opacity:.12 !important; }
+      html.settings-compact .section { padding-top:70px; padding-bottom:70px; }
+      html.settings-compact .container { width:min(1180px,calc(100% - 32px)); }
+      html.settings-compact .facility-grid, html.settings-compact .activity-grid, html.settings-compact .achievement-grid { gap:10px; }
+      html.settings-reduceMotion *, html.settings-saver * { animation-duration:.01ms !important; animation-iteration-count:1 !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+      html.settings-saver .hero-glow, html.settings-saver .floating-badge { filter:none !important; }
+      html.settings-cursorRing:after { content:""; position:fixed; left:var(--cursor-x,0); top:var(--cursor-y,0); width:28px; height:28px; border:2px solid currentColor; border-radius:50%; transform:translate(-50%,-50%); pointer-events:none; z-index:2147483001; opacity:.65; mix-blend-mode:difference; }
+      html.settings-readingGuide:before { content:""; position:fixed; left:0; right:0; top:var(--guide-y,50vh); height:2px; background:rgba(242,189,63,.85); box-shadow:0 0 0 1px rgba(7,26,53,.08); pointer-events:none; z-index:2147482999; }
+      html.settings-feedback-pulse button:active, html.settings-feedback-pulse a:active { transform:scale(.985); }
+      @media (prefers-reduced-motion:reduce) {
+        html * { animation-duration:.01ms !important; transition-duration:.01ms !important; scroll-behavior:auto !important; }
+      }
+      @media (max-width:899px) {
+        html.settings-largeText body { font-size:17px; }
+        html.settings-compact .section { padding-top:54px; padding-bottom:54px; }
+      }
+    `}</style>
+
     <button className="site-settings-trigger" aria-label="Open site settings" aria-expanded={open} onClick={() => setOpen(v => !v)}>
       <span className="settings-gear">⚙</span><span className="settings-trigger-label">Settings</span>
     </button>
@@ -167,7 +221,7 @@ export default function SiteSettings() {
         <div className="settings-info"><b>Theme</b><span>{themeLabel}</span></div>
         <div className="settings-info"><b>Theme Lab</b><span>{availableThemes.find(t => t.id === settings.themeLab)?.name}</span></div>
         <div className="settings-info"><b>Animation profile</b><span>{settings.reduceMotion || settings.saver ? "Calm" : "Full"}</span></div>
-        <div className="settings-info"><b>Accessibility</b><span>{[settings.narrator,settings.largeText,settings.highContrast,settings.focusMode].filter(Boolean).length} enhancements on</span></div>
+        <div className="settings-info"><b>Accessibility</b><span>{[settings.narrator,settings.largeText,settings.highContrast,settings.focusMode,settings.readingGuide].filter(Boolean).length} enhancements on</span></div>
         <button className="settings-reset" onClick={reset}>Reset all settings</button>
       </section>
     </aside>
@@ -175,5 +229,5 @@ export default function SiteSettings() {
 }
 
 function SettingRow({ title, detail, on, toggle }: { title: string; detail: string; on: boolean; toggle: () => void }) {
-  return <button className="setting-row" onClick={toggle}><div><b>{title}</b><small>{detail}</small></div><span className={`switch ${on ? "on" : ""}`} aria-hidden="true"><i /></span></button>;
+  return <button className="setting-row" onClick={toggle} aria-pressed={on}><div><b>{title}</b><small>{detail}</small></div><span className={`switch ${on ? "on" : ""}`} aria-hidden="true"><i /></span></button>;
 }
