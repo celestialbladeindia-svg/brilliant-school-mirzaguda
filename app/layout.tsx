@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { cookies } from "next/headers";
 import "./globals.css";
 import "./animations.css";
 import "./premium-ui.css";
@@ -16,6 +17,8 @@ import SiteSettings from "../components/SiteSettings";
 import SiteFinder from "../components/SiteFinder";
 import WindowedMode from "../components/WindowedMode";
 import UiScaleControl from "../components/UiScaleControl";
+import AdminAssist from "../components/AdminAssist";
+import { SESSION_COOKIE, verifySession } from "../lib/auth";
 
 export const metadata: Metadata = {
   title: "Brilliant School — Mirzaguda Branch",
@@ -29,7 +32,9 @@ export const viewport: Viewport = {
   viewportFit: "cover",
 };
 
-export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
+  const session = verifySession((await cookies()).get(SESSION_COOKIE)?.value);
+
   return (
     <html lang="en">
       <body>
@@ -41,6 +46,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         <UiScaleControl />
         <WindowedMode />
         {children}
+        {session && <AdminAssist role={session.role} />}
       </body>
     </html>
   );
