@@ -31,9 +31,17 @@ export default function DynamicAdminHelper() {
     setExpanded(true);
   }, [pathname]);
 
-  if (dismissed) {
-    return <button className="dynamic-helper-mini" onClick={() => setDismissed(false)} aria-label="Show dynamic Admin Hall helper">?</button>;
-  }
+  if (dismissed) return <button className="dynamic-helper-mini" onClick={() => setDismissed(false)} aria-label="Show dynamic Admin Hall helper">?</button>;
+
+  const href = context.href;
+  const action = context.action;
+
+  const openAssist = () => window.dispatchEvent(new KeyboardEvent("keydown", { key: "?" }));
+  const runAction = () => {
+    if (!href) return;
+    if (href === "/") window.open("/", "_blank", "noopener,noreferrer");
+    else router.push(href);
+  };
 
   return <>
     <div className={`dynamic-helper ${expanded ? "is-expanded" : "is-collapsed"}`} aria-label="Dynamic Administrative Hall helper">
@@ -46,8 +54,8 @@ export default function DynamicAdminHelper() {
       {expanded && <div className="dynamic-helper-body">
         <p>{context.tip}</p>
         <div className="dynamic-helper-actions">
-          {context.action && context.href && <button onClick={() => context.href === "/" ? window.open("/", "_blank", "noopener,noreferrer") : router.push(context.href)}>{context.action} →</button>}
-          <button onClick={() => window.dispatchEvent(new KeyboardEvent("keydown", { key: "?" }))}>Admin Assist</button>
+          {action && href && <button onClick={runAction}>{action} →</button>}
+          <button onClick={openAssist}>Admin Assist</button>
           <button className="dismiss" onClick={() => setDismissed(true)} aria-label="Dismiss helper">×</button>
         </div>
       </div>}
