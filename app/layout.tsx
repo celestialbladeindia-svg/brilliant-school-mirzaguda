@@ -18,18 +18,21 @@ import SiteFinder from "../components/SiteFinder";
 import WindowedMode from "../components/WindowedMode";
 import UiScaleControl from "../components/UiScaleControl";
 import AdminAssist from "../components/AdminAssist";
+import UniversalControlCenter from "../components/UniversalControlCenter";
 import { SESSION_COOKIE, verifySession } from "../lib/auth";
 
 export const metadata: Metadata = {
   title: "Brilliant School — Mirzaguda Branch",
   description:
     "Brilliant School, Mirzaguda Branch — an SSC school focused on learning, character, confidence and opportunity.",
+  manifest: "/manifest.webmanifest",
 };
 
 export const viewport: Viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
+  themeColor: "#071a35",
 };
 
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
@@ -45,6 +48,7 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <SiteSettings />
         <UiScaleControl />
         <WindowedMode />
+        <UniversalControlCenter admin={Boolean(session)} />
         {children}
         {session && <AdminAssist role={session.role} />}
       </body>
