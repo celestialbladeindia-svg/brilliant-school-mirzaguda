@@ -1,3 +1,14 @@
 {
-  "events": []
+  "events": [
+    {
+      "id": "event-1787827141205",
+      "name": "Raksha Bandhan Celebration",
+      "date": "2026-08-27",
+      "time": "14:00",
+      "location": "School",
+      "image": "",
+      "description": "We Will Be Celebrating Raksha Bandhan At Our School.",
+      "published": true
+    }
+  ]
 }
