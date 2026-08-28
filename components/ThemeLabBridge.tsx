@@ -12,7 +12,7 @@ export default function ThemeLabBridge() {
       if (title) title.textContent = "OMNIVERSE";
       if (detail) detail.textContent = "Cosmic glass · reality-interface aesthetic";
       card.setAttribute("aria-label", "Omniverse theme");
-      card.dataset.omniverseTheme = "true";
+      card.setAttribute("data-omniverse-theme", "true");
     };
     rename();
     const observer = new MutationObserver(rename);
