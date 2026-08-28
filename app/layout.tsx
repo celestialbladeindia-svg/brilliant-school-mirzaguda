@@ -3,7 +3,6 @@ import { cookies } from "next/headers";
 import "./globals.css";
 import "./animations.css";
 import "./premium-ui.css";
-import "./settings.css";
 import "./theme-lab.css";
 import "./omniverse-theme.css";
 import "./finder.css";
@@ -18,7 +17,6 @@ import SiteSettings from "../components/SiteSettings";
 import SiteFinder from "../components/SiteFinder";
 import WindowedMode from "../components/WindowedMode";
 import UiScaleControl from "../components/UiScaleControl";
-import ThemeLabBridge from "../components/ThemeLabBridge";
 import AdminAssist from "../components/AdminAssist";
 import UniversalControlCenter from "../components/UniversalControlCenter";
 import { SESSION_COOKIE, verifySession } from "../lib/auth";
@@ -48,7 +46,6 @@ export default async function RootLayout({ children }: Readonly<{ children: Reac
         <MotionEnhancer />
         <SiteFinder />
         <SiteSettings />
-        <ThemeLabBridge />
         <UiScaleControl />
         <WindowedMode />
         <UniversalControlCenter admin={Boolean(session)} />
