@@ -10,7 +10,7 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#071a35",
     theme_color: "#071a35",
     orientation: "portrait-primary",
-    icons: [{ src: "/logo.png", sizes: "any", type: "image/png", purpose: "any maskable" }],
+    icons: [{ src: "/logo.png", sizes: "any", type: "image/png", purpose: "maskable" }],
     shortcuts: [
       { name: "Honors", short_name: "Honors", url: "/honors" },
       { name: "Events", short_name: "Events", url: "/events" },
